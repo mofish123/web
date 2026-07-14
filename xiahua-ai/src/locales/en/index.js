@@ -1,6 +1,7 @@
 export default {
   // Common
   common: {
+    appName: 'Xiaohua AI',
     language: 'Language',
     chinese: '中文',
     english: 'English',
@@ -9,7 +10,9 @@ export default {
     submit: 'Submit',
     cancel: 'Cancel',
     back: 'Back',
-    learnMore: 'Learn More'
+    learnMore: 'Learn More',
+    openMenu: 'Open menu',
+    closeMenu: 'Close menu'
   },
   // Navigation
   nav: {
@@ -25,7 +28,7 @@ export default {
     allRightsReserved: 'All Rights Reserved',
     privacyPolicy: 'Privacy Policy',
     termsOfService: 'Terms of Service',
-    description: 'Focusing on AI application development and new media content creation, dedicated to making technology closer to life',
+    description: 'AI application development, open-source technology and practical tools that make technology more useful in everyday life.',
     quickNav: 'Quick Navigation',
     location: 'Chongqing, China',
     designedBy: 'Designed by Xiaohua AI Team',
@@ -34,12 +37,14 @@ export default {
   },
   // Home Page
   home: {
+    metaTitle: 'leepm - Explore the Possibilities of AI and Build an Intelligent Future',
+    metaDescription: 'Xiaohua AI presents free AI applications, open-source projects and practical technical content, including LegalEye AI, watermarking, ID photos, MCP Hub and coding tools.',
     hero: {
       title: 'Explore Endless Possibilities of AI',
       subtitle: 'Building an Intelligent Future',
-      description: 'Xiahua AI provides intelligent assistants and AI technology solutions to help your business achieve digital transformation.',
+      description: 'Xiaohua AI provides intelligent assistants and AI technology solutions to help your business achieve digital transformation.',
       techBadge: 'AI Technology Development & Innovation',
-      detailedDesc: 'Integrating cutting-edge AI technology with practical application scenarios, providing customized solutions, enabling data-driven decision making and creating value through innovation.',
+      detailedDesc: 'Combining advanced AI technology with practical use cases, we build useful AI tools and open-source projects that turn innovation into value.',
       exploreBtnText: 'Explore Products',
       projectsBtnText: 'Open Source Projects'
     },
@@ -116,7 +121,7 @@ export default {
     contact: {
       badge: 'Looking forward to cooperating with you',
       title: 'Ready to collaborate with us?',
-      description: 'Whether it\'s product development, technical consulting, or content cooperation, we look forward to exploring unlimited possibilities with you.',
+      description: 'Whether it is product development, technical consulting, or content cooperation, we look forward to exploring unlimited possibilities with you.',
       btnText: 'Contact Us',
       stats: {
         support: '24/7 Support',
@@ -159,11 +164,20 @@ export default {
     description: 'Contact us to learn how to apply AI technology to your business.',
     button: 'Get Started'
   },
+  sitemapPage: {
+    title: 'Sitemap',
+    description: 'Browse the main pages, free AI products, open-source projects and site policies on leepm.',
+    mainPages: 'Main Pages',
+    freeProducts: 'Free AI Products',
+    legalPages: 'Policies and Terms',
+    xmlDescription: 'Search engines can discover and crawl this site through the XML sitemap.',
+    viewXml: 'View XML Sitemap'
+  },
   // Products Page
   products: {
     title: 'Our Products',
     subtitle: 'Empower Your Business',
-    description: 'Explore innovative products and services provided by Xiahua AI, including intelligent dialogue systems, data analysis platforms, and customized AI solutions.',
+    description: 'Explore free AI tools from Xiaohua AI, including LegalEye AI, document watermarking, ID photos, MCP Hub, coding assistance and creative inspiration.',
     hero: {
       badge: 'Explore AI Technology Applications',
       title: 'Our Products',
@@ -224,10 +238,6 @@ export default {
         title: 'Intelligent Data Analysis',
         description: 'Process and analyze massive data using AI to uncover hidden business insights and help companies make smarter decisions.'
       },
-      voiceAssistant: {
-        title: 'Smart Voice Assistant',
-        description: 'Natural interactive voice assistant providing comprehensive intelligent services for seamless human-machine interaction.'
-      },
       codeAssistant: {
         title: 'Code Assistant',
         description: 'Intelligent code completion and optimization tool that improves development efficiency, reduces errors, and supports various programming languages.'
@@ -261,7 +271,9 @@ export default {
       faq1A: 'You can download and use it through our website or APP, the operation is very simple.',
       faq2Q: 'How do I get technical support?',
       faq2A: 'You can contact our customer service team via email or phone, and we will answer your questions as soon as possible.'
-    }
+    },
+    reviewCount: '{n} Reviews',
+    photoIndex: '{current}/{total}'
   },
   // Product Detail Page
   productDetail: {
@@ -296,6 +308,39 @@ export default {
     noFeeRequired: 'No Fee Required',
     buyNow: 'Buy Now',
     tryNow: 'Try for Free',
+    viewDemo: 'View Demo',
+    customPricing: 'Custom Pricing',
+    customPricingDesc: 'Flexible pricing based on business scale and requirements',
+    enterpriseBadge: 'Enterprise Solution',
+    metricCapabilities: 'Core Capabilities',
+    metricPlatforms: 'Platform Coverage',
+    metricRating: 'Client Rating',
+    metricService: 'Service Model',
+    contactSales: 'Contact Sales',
+    getStarted: 'Get Started',
+    includes: 'Includes',
+    featuresDesc: 'Comprehensive coverage of core business scenarios for efficient team operations',
+    capabilities: 'Core Capabilities',
+    capabilitiesDesc: 'In-depth look at each capability\'s features and coverage',
+    workflow: 'How It Works',
+    workflowDesc: 'The complete process from task reception to result delivery',
+    advantages: 'Key Advantages',
+    advantagesDesc: 'Why choose our solution',
+    deliverables: 'Deliverables',
+    targetCustomers: 'Ideal Customers',
+    sections: {
+      overview: 'Overview',
+      features: 'Features',
+      capabilities: 'Capabilities',
+      workflow: 'How It Works',
+      scenarios: 'Use Cases',
+      advantages: 'Advantages',
+      deliverables: 'Deliverables',
+      specs: 'Specifications',
+      gallery: 'Gallery',
+      reviews: 'Reviews',
+      faq: 'FAQ'
+    },
     pricingModels: {
       free: 'Free to Use',
       oneTime: 'One-time Payment',
@@ -496,6 +541,7 @@ export default {
   projects: {
     title: 'Open Source Projects',
     subtitle: 'Explore Xiaohua AI\'s open source contributions, grow with the tech community, and create an intelligent future together.',
+    description: 'Explore Xiaohua AI open-source projects, technical contributions and community work.',
     techStack: 'Tech Stack',
     techStackDesc: 'The main technologies we use in our open source projects, continuously exploring cutting-edge technologies and innovative application scenarios.',
     coreSkills: 'Core Skills',
@@ -836,4 +882,4 @@ export default {
     description: 'Sorry, the page you requested does not exist',
     backHome: 'Return Home'
   }
-} 
+}

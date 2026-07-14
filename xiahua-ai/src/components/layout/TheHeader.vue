@@ -20,7 +20,13 @@
         <!-- 触发移动端菜单按钮 -->
         <div class="md:hidden flex items-center">
           <LanguageSwitcher class="mr-2" />
-          <button @click="isMobileMenuOpen = !isMobileMenuOpen" class="text-gray-700 p-2">
+          <button
+            type="button"
+            :aria-label="isMobileMenuOpen ? t('common.closeMenu') : t('common.openMenu')"
+            :aria-expanded="isMobileMenuOpen"
+            @click="isMobileMenuOpen = !isMobileMenuOpen"
+            class="text-gray-700 p-2"
+          >
             <svg v-if="!isMobileMenuOpen" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
             </svg>
@@ -72,4 +78,4 @@ const navItems = [
 .nav-link-active {
   @apply text-primary-500 font-semibold;
 }
-</style> 
+</style>

@@ -232,11 +232,6 @@ const loadProducts = () => {
 // 初始加载
 loadProducts()
 
-// 监听语言变化，重新加载产品数据
-watch(locale, () => {
-  loadProducts()
-})
-
 // 当前活跃分类
 const activeCategory = ref('all')
 
@@ -277,13 +272,15 @@ const updateStructuredData = () => {
         "name": product.title,
         "description": product.description,
         "image": product.image,
-        "url": `https://xiahua-ai.com/products/${product.id}`,
+        "url": `https://leepm.com/products/${product.id}`,
         "category": getCategoryName(product.categoryId),
+        "brand": { "@type": "Organization", "name": t('common.appName') },
         "offers": {
           "@type": "Offer",
-          "price": product.isFree ? "0" : "联系获取",
+          "price": "0",
           "priceCurrency": "CNY",
-          "availability": "https://schema.org/InStock"
+          "availability": "https://schema.org/InStock",
+          "url": `https://leepm.com/products/${product.id}`
         }
       }
     }))
@@ -298,13 +295,13 @@ const updateStructuredData = () => {
         "@type": "ListItem",
         "position": 1,
         "name": t('nav.home'),
-        "item": "https://xiahua-ai.com"
+        "item": "https://leepm.com/"
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": t('nav.products'),
-        "item": "https://xiahua-ai.com/products"
+        "item": "https://leepm.com/products"
       }
     ]
   };
@@ -439,4 +436,4 @@ const navigateToProduct = (productId) => {
     transform: scale(1.2);
   }
 }
-</style> 
+</style>

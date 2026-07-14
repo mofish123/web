@@ -1,6 +1,7 @@
 export default {
   // 公共部分
   common: {
+    appName: '小华同学AI',
     language: '语言',
     chinese: '中文',
     english: 'English',
@@ -9,7 +10,9 @@ export default {
     submit: '提交',
     cancel: '取消',
     back: '返回',
-    learnMore: '了解更多'
+    learnMore: '了解更多',
+    openMenu: '打开菜单',
+    closeMenu: '关闭菜单'
   },
   // 导航菜单
   nav: {
@@ -25,7 +28,7 @@ export default {
     allRightsReserved: '保留所有权利',
     privacyPolicy: '隐私政策',
     termsOfService: '服务条款',
-    description: '专注于AI应用开发与新媒体内容创作，致力于让科技更加贴近生活',
+    description: '专注AI应用开发、开源技术与实用工具，致力于让技术更贴近生活。',
     quickNav: '快速导航',
     location: '中国，重庆',
     designedBy: '由小华同学AI团队设计',
@@ -34,12 +37,14 @@ export default {
   },
   // 首页
   home: {
+    metaTitle: 'leepm - 探索AI的无限可能打造智能化未来',
+    metaDescription: '小华同学AI展示免费AI应用、开源项目和实用技术内容，包括法眼AI、证件水印、证件照、MCP Hub与代码助手。',
     hero: {
       title: '探索AI的无限可能',
       subtitle: '打造智能化未来',
       description: '小华同学AI为您提供智能助手和AI技术解决方案，帮助您的业务实现数字化转型。',
       techBadge: '人工智能技术开发与创新',
-      detailedDesc: '整合前沿AI技术与实际应用场景，提供定制化解决方案，让数据驱动决策，让创新创造价值。',
+      detailedDesc: '整合前沿AI技术与实际应用场景，提供实用的AI工具与开源项目，让数据驱动决策，让创新创造价值。',
       exploreBtnText: '探索产品',
       projectsBtnText: '开源项目'
     },
@@ -159,11 +164,20 @@ export default {
     description: '联系我们，了解如何将AI技术应用到您的业务中。',
     button: '立即咨询'
   },
+  sitemapPage: {
+    title: '网站地图',
+    description: '浏览 leepm 的主要页面、免费AI产品、开源项目与站点政策。',
+    mainPages: '主要页面',
+    freeProducts: '免费AI产品',
+    legalPages: '政策与条款',
+    xmlDescription: '搜索引擎可以通过 XML 站点地图发现和抓取本站页面。',
+    viewXml: '查看 XML 站点地图'
+  },
   // 产品页
   products: {
     title: '我们的产品',
     subtitle: '为您的业务赋能',
-    description: '探索小华同学AI提供的创新产品和服务，包括智能对话系统、数据分析平台和定制化AI解决方案。',
+    description: '探索小华同学AI提供的免费AI工具，包括法眼AI、证件水印、小花证件照、MCP Hub、代码助手和创意灵感库。',
     hero: {
       badge: '探索AI技术落地应用',
       title: '我们的产品',
@@ -224,10 +238,6 @@ export default {
         title: '智能数据分析平台',
         description: '利用AI处理和分析海量数据，发现隐藏的商业洞见，助力企业做出更明智的决策。'
       },
-      voiceAssistant: {
-        title: '智能语音助手',
-        description: '自然交互的语音助手，为您提供全方位的智能服务，打造无缝的人机交互体验。'
-      },
       codeAssistant: {
         title: '代码辅助工具',
         description: '智能代码补全与优化工具，提高开发效率，减少错误，适合各种编程语言。'
@@ -240,6 +250,27 @@ export default {
         title: '创意灵感生成器',
         description: '突破创意瓶颈，获取新鲜灵感，适用于设计师、作家、营销人员等创意工作者。'
       }
+    },
+    default: {
+      title: '产品详情',
+      shortDescription: '这是一个产品详情页面',
+      detailedDescription: '这里展示产品的功能、特点和适用场景。',
+      pricingModel: '请联系我们获取报价',
+      feature1: '核心功能一',
+      feature2: '核心功能二',
+      feature3: '核心功能三',
+      useCase1Title: '应用场景一',
+      useCase1Desc: '第一个应用场景的说明',
+      useCase2Title: '应用场景二',
+      useCase2Desc: '第二个应用场景的说明',
+      reviewer1: '用户 A',
+      review1: '这个产品很好用，解决了我的很多问题。',
+      reviewer2: '用户 B',
+      review2: '功能丰富、界面简洁，值得推荐。',
+      faq1Q: '如何使用这个产品？',
+      faq1A: '您可以通过网站或应用直接使用，操作非常简单。',
+      faq2Q: '如何获得技术支持？',
+      faq2A: '您可以通过邮件或电话联系我们的客服团队。'
     },
     reviewCount: '{n}条评价',
     photoIndex: '{current}/{total}'
@@ -277,6 +308,39 @@ export default {
     noFeeRequired: '无需付费',
     buyNow: '立即购买',
     tryNow: '免费体验',
+    viewDemo: '查看演示',
+    customPricing: '定制报价',
+    customPricingDesc: '根据业务规模与需求灵活定价',
+    enterpriseBadge: '企业级解决方案',
+    metricCapabilities: '核心能力',
+    metricPlatforms: '平台覆盖',
+    metricRating: '客户评分',
+    metricService: '服务模式',
+    contactSales: '联系商务',
+    getStarted: '开始了解',
+    includes: '交付包含',
+    featuresDesc: '全面覆盖核心业务场景，助力团队高效运转',
+    capabilities: '核心能力详解',
+    capabilitiesDesc: '深入了解每项能力的具体功能与覆盖范围',
+    workflow: '工作方式',
+    workflowDesc: '从任务接收到结果交付的完整流程',
+    advantages: '能力优势',
+    advantagesDesc: '为什么选择我们的解决方案',
+    deliverables: '可交付内容',
+    targetCustomers: '适合服务的客户',
+    sections: {
+      overview: '产品介绍',
+      features: '核心功能',
+      capabilities: '能力详解',
+      workflow: '工作方式',
+      scenarios: '应用场景',
+      advantages: '能力优势',
+      deliverables: '交付内容',
+      specs: '技术规格',
+      gallery: '产品展示',
+      reviews: '用户评价',
+      faq: '常见问题'
+    },
     pricingModels: {
       free: '免费使用',
       oneTime: '一次性付费',
@@ -472,6 +536,7 @@ export default {
   projects: {
     title: '开源项目',
     subtitle: '探索小华同学AI的开源贡献，与技术社区共同成长，共创智能化未来。',
+    description: '探索小华同学AI的开源项目、技术贡献与社区实践。',
     techStack: '技术栈',
     techStackDesc: '我们在开源项目中使用的主要技术栈，持续探索前沿技术与创新应用场景。',
     coreSkills: '核心技能',
@@ -812,4 +877,4 @@ export default {
     description: '抱歉，您请求的页面不存在',
     backHome: '返回首页'
   }
-} 
+}

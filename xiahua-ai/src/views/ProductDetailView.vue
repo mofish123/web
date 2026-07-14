@@ -1,67 +1,74 @@
 <template>
-  <div>
-    <!-- 页面标题区域 - 增加科技感背景和动态元素 -->
-    <section class="relative overflow-hidden bg-gradient-to-r from-primary-700 to-primary-500 py-16 md:py-20">
-      <!-- 科技感网格背景 -->
+  <div class="bg-white">
+    <!-- Hero -->
+    <section class="pd-hero">
       <div class="absolute inset-0 circuit-bg opacity-20"></div>
-      
-      <!-- 动态粒子背景 -->
       <div class="absolute inset-0 dot-grid opacity-30"></div>
-      
-      <!-- 装饰性光晕 -->
       <div class="absolute -top-20 -left-20 w-64 h-64 bg-primary-400/30 rounded-full blur-3xl opacity-40"></div>
       <div class="absolute -bottom-20 -right-20 w-64 h-64 bg-secondary-400/30 rounded-full blur-3xl opacity-40"></div>
-      
-      <div class="container-custom relative z-10">
-        <!-- 返回按钮 -->
-        <router-link to="/products" class="inline-flex items-center text-white/80 hover:text-white mb-6 transition-colors">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
-          </svg>
-          {{ t('productDetail.backToProducts') }}
-        </router-link>
-        
-        <div class="flex flex-col md:flex-row gap-8 items-center">
-          <!-- 产品图片 -->
-          <div class="w-full md:w-2/5 relative">
-            <div class="aspect-[4/3] rounded-xl overflow-hidden shadow-lg relative">
-              <img :src="product.image" :alt="product.title" class="w-full h-full object-cover" />
-              
-              <!-- 图片装饰元素 -->
-              <div class="absolute top-4 left-4 w-8 h-8 border-t-2 border-l-2 border-white/60"></div>
-              <div class="absolute bottom-4 right-4 w-8 h-8 border-b-2 border-r-2 border-white/60"></div>
+      <div class="container-custom relative z-10 pt-8 pb-16 md:pb-20">
+        <nav class="flex items-center text-sm text-white/70 mb-10 flex-wrap gap-1">
+          <router-link to="/" class="hover:text-white transition-colors">{{ t('nav.home') }}</router-link>
+          <span class="mx-2 text-white/40">/</span>
+          <router-link to="/products" class="hover:text-white transition-colors">{{ t('nav.products') }}</router-link>
+          <span class="mx-2 text-white/40">/</span>
+          <span class="text-white/90">{{ product.title }}</span>
+        </nav>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          <div>
+            <span class="pd-eyebrow">{{ t('productDetail.enterpriseBadge') }}</span>
+            <div class="inline-flex items-center gap-2 px-3 py-1 mb-6 rounded-full bg-white/20 backdrop-blur-sm border border-white/20 text-white text-xs font-medium tracking-wide">
+              <span class="inline-block w-1.5 h-1.5 rounded-full bg-white mr-1.5"></span>
+              {{ getCategoryName(product.categoryId) }}
             </div>
-          </div>
-          
-          <!-- 产品信息 -->
-          <div class="w-full md:w-3/5 text-white">
-            <div class="inline-block px-3 py-1 mb-4 rounded-full bg-white/20 backdrop-blur-sm text-white text-sm font-medium border border-white/20 shadow-lg">
-              <span class="flex items-center">
-                <span class="inline-block w-2 h-2 rounded-full bg-white mr-2 animate-pulse"></span>
-                {{ getCategoryName(product.categoryId) }}
-              </span>
-            </div>
-            
-            <h1 class="mb-4 text-white drop-shadow-md">{{ product.title }}<span class="relative inline-block ml-2">
-              <span class="absolute inset-0 bg-white/10 transform -skew-x-12 -z-10 rounded"></span>
-            </span></h1>
-            <p class="text-white/90 text-xl mb-6 leading-relaxed drop-shadow-sm">{{ product.shortDescription }}</p>
-            
-            <div class="flex flex-wrap gap-4">
-              <a 
-                :href="product.demoUrl" 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                class="btn bg-white text-primary-600 hover:bg-gray-100 transition-all shadow-lg hover:shadow-xl hover:-translate-y-1 active:translate-y-0"
+            <h1 class="text-4xl md:text-5xl lg:text-[3.25rem] font-bold text-white leading-[1.1] tracking-tight mb-6">
+              {{ product.title }}
+            </h1>
+            <p class="text-white/85 text-lg md:text-xl leading-relaxed max-w-xl mb-10">
+              {{ product.shortDescription }}
+            </p>
+            <div class="flex flex-wrap gap-3">
+              <router-link
+                to="/about"
+                class="inline-flex items-center px-6 py-3 bg-white text-primary-600 rounded-lg font-semibold text-sm hover:bg-gray-100 transition-colors shadow-lg"
               >
-                {{ t('productDetail.tryNow') }}
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-1 inline-block" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                {{ t('productDetail.contactSales') }}
+              </router-link>
+              <a
+                v-if="hasDemoUrl"
+                :href="product.demoUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center px-6 py-3 border border-white/30 text-white rounded-lg font-medium text-sm hover:bg-white/10 transition-colors"
+              >
+                {{ product.isFree ? t('productDetail.tryNow') : t('productDetail.viewDemo') }}
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                 </svg>
               </a>
-              
-              <button class="btn btn-outline border-white text-white hover:bg-white/10 hover:shadow-lg hover:-translate-y-1 transition-all active:translate-y-0">
-                {{ t('productDetail.learnMore') }}
+              <button
+                @click="scrollToSection('overview')"
+                class="inline-flex items-center px-6 py-3 text-white/70 rounded-lg font-medium text-sm hover:text-white transition-colors"
+              >
+                {{ t('productDetail.getStarted') }} →
+              </button>
+            </div>
+          </div>
+
+          <div class="relative">
+            <div class="aspect-[16/10] rounded-2xl overflow-hidden ring-1 ring-white/20 shadow-2xl">
+              <img :src="activeImage" :alt="product.title" class="w-full h-full object-cover" />
+            </div>
+            <div v-if="product.images.length > 1" class="flex gap-2 mt-4">
+              <button
+                v-for="(image, index) in product.images"
+                :key="index"
+                @click="activeImageIndex = index"
+                class="w-14 h-10 rounded-lg overflow-hidden ring-2 transition-all"
+                :class="activeImageIndex === index ? 'ring-white opacity-100' : 'ring-transparent opacity-50 hover:opacity-80'"
+              >
+                <img :src="image" :alt="`${product.title} ${index + 1}`" class="w-full h-full object-cover" />
               </button>
             </div>
           </div>
@@ -69,375 +76,371 @@
       </div>
     </section>
 
-    <!-- 产品概览信息卡 -->
-    <section class="py-12 bg-gradient-to-b from-gray-50 to-white relative">
-      <!-- 装饰背景元素 -->
-      <div class="absolute -top-10 -right-10 w-40 h-40 bg-primary-50 rounded-full opacity-40"></div>
-      
-      <div class="container-custom relative z-10">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <!-- 卡片1: 功能亮点 -->
-          <div class="card-glass p-6 hover:shadow-xl transition-all duration-300 border border-gray-100 hover:border-primary-100 hover:-translate-y-1 group">
-            <div class="flex items-center mb-4">
-              <div class="w-10 h-10 rounded-full bg-primary-100 flex items-center justify-center text-primary-500 mr-3 group-hover:bg-primary-200 transition-all duration-300">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
-                </svg>
-              </div>
-              <h3 class="text-lg font-bold group-hover:text-primary-600 transition-colors">{{ t('productDetail.coreFeatures') }}</h3>
-            </div>
-            <ul class="space-y-2">
-              <li v-for="(feature, index) in product.features" :key="index" class="flex items-start">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-primary-500 mr-2 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                </svg>
-                <span class="text-gray-700">{{ typeof feature === 'string' ? feature : feature.title }}</span>
-              </li>
-            </ul>
-          </div>
-          
-          <!-- 卡片2: 技术规格 -->
-          <div class="card-glass p-6 hover:shadow-xl transition-all duration-300 border border-gray-100 hover:border-primary-100 hover:-translate-y-1 group">
-            <div class="flex items-center mb-4">
-              <div class="w-10 h-10 rounded-full bg-secondary-100 flex items-center justify-center text-secondary-500 mr-3 group-hover:bg-secondary-200 transition-all duration-300">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
-                </svg>
-              </div>
-              <h3 class="text-lg font-bold group-hover:text-secondary-600 transition-colors">{{ t('productDetail.techSpecs') }}</h3>
-            </div>
-            <div class="space-y-3">
-              <div v-for="(value, name) in product.specs" :key="name" class="flex justify-between">
-                <span class="text-gray-600">{{ name }}</span>
-                <span class="font-medium text-gray-900">{{ value }}</span>
-              </div>
-            </div>
-          </div>
-          
-          <!-- 卡片3: 价格与授权 -->
-          <div class="card-glass p-6 hover:shadow-xl transition-all duration-300 border border-gray-100 hover:border-primary-100 hover:-translate-y-1 group">
-            <div class="flex items-center mb-4">
-              <div class="w-10 h-10 rounded-full bg-accent-100 flex items-center justify-center text-accent-500 mr-3 group-hover:bg-accent-200 transition-all duration-300">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-              </div>
-              <h3 class="text-lg font-bold group-hover:text-accent-600 transition-colors">{{ t('productDetail.pricingAuth') }}</h3>
-            </div>
-                          <div class="text-center py-4">
-              <div v-if="product.isFree" class="flex flex-col items-center">
-                <span class="text-green-600 font-medium bg-green-50 px-4 py-2 rounded-full text-sm mb-2">
-                  {{ t('productDetail.freeToUse') }}
-                </span>
-                <p class="text-gray-600 text-sm">{{ t('productDetail.noFeeRequired') }}</p>
-              </div>
-              <div v-else class="flex flex-col items-center">
-                <div class="text-3xl font-bold text-primary-600 mb-2">¥{{ product.price }}</div>
-                <p class="text-gray-600 text-sm mb-4">{{ product.pricingModel }}</p>
-                <button class="btn btn-primary w-full hover:-translate-y-1 shadow-md hover:shadow-lg transition-all">
-                  {{ t('productDetail.buyNow') }}
-                </button>
-              </div>
-            </div>
+    <!-- Metrics strip -->
+    <section class="pd-metrics-strip">
+      <div class="container-custom py-8">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
+          <div v-for="metric in heroMetrics" :key="metric.label" class="text-center md:text-left">
+            <div class="pd-metric-value">{{ metric.value }}</div>
+            <div class="pd-metric-label">{{ metric.label }}</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 产品详细信息区域 -->
-    <section class="section bg-white relative overflow-hidden">
-      <!-- 背景装饰 -->
-      <div class="absolute -top-40 -right-40 w-96 h-96 bg-primary-50 rounded-full opacity-50"></div>
-      
-      <div class="container-custom relative z-10">
-        <!-- 标签页导航 -->
-        <div class="flex border-b border-gray-200 mb-8 overflow-x-auto hide-scrollbar">
-          <button 
-            v-for="tab in tabs" 
-            :key="tab.id"
-            @click="activeTab = tab.id"
-            class="px-6 py-3 font-medium relative whitespace-nowrap"
-            :class="activeTab === tab.id ? 'text-primary-600' : 'text-gray-500 hover:text-gray-700'"
+    <!-- Sticky nav -->
+    <nav class="sticky top-0 z-30 bg-white/95 backdrop-blur-lg border-b border-gray-200">
+      <div class="container-custom">
+        <div class="flex overflow-x-auto hide-scrollbar gap-8">
+          <button
+            v-for="section in visibleSections"
+            :key="section.id"
+            @click="scrollToSection(section.id)"
+            class="pd-nav-link"
+            :class="{ active: activeSection === section.id }"
           >
-            {{ t(tab.name) }}
-            <div 
-              class="absolute bottom-0 left-0 w-full h-0.5 transition-all duration-300"
-              :class="activeTab === tab.id ? 'bg-primary-500' : 'bg-transparent'"
-            ></div>
+            {{ t(section.label) }}
           </button>
         </div>
-        
-        <!-- 详情内容 -->
-        <div class="pb-8">
-          <!-- 产品详情 -->
-          <div v-if="activeTab === 'details'" class="space-y-8">
-            <!-- 产品介绍 -->
-            <div>
-              <h3 class="text-2xl font-bold mb-4 text-gray-800">{{ t('productDetail.productIntro') }}</h3>
-              <div class="prose prose-lg max-w-none text-gray-700">
-                <p>{{ product.detailedDescription }}</p>
-                <!-- 可以使用v-html渲染富文本内容 -->
-              </div>
-            </div>
-            
-            <!-- 使用场景 -->
-            <div v-if="activeTab === 'details'" class="mb-16">
-              <div class="text-center mb-12">
-                <h3 class="text-2xl font-bold mb-4 text-gray-800">{{ t('productDetail.applicationScenarios') }}</h3>
-                <p class="text-gray-600 text-lg max-w-2xl mx-auto">
-                  {{ t('productDetail.scenariosDescription') }}
-                </p>
-              </div>
-              
-              <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div v-for="(useCase, index) in product.useCases" :key="index" 
-                  class="card hover:shadow-md hover:border-primary-100 transition-all duration-300 p-6">
-                  <div class="mb-4 text-primary-600 flex items-center justify-center w-12 h-12 rounded-full bg-primary-50">
-                    <!-- 不同的应用场景图标 -->
-                    <svg v-if="useCase.icon === 'certificate' || useCase.title === '证书防伪' || useCase.title === 'Certificate Protection'" 
-                      xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                    </svg>
-                    <svg v-else-if="useCase.icon === 'file' || useCase.title === '文件保护' || useCase.title === 'File Protection'" 
-                      xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                    </svg>
-                    <svg v-else-if="useCase.icon === 'copyright' || useCase.title === '版权保护' || useCase.title === 'Copyright Protection'" 
-                      xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 15v4a3 3 0 003 3l4-9V2H5.72a2 2 0 00-2 1.7l-1.38 9a2 2 0 002 2.3zm7-13h2.67A2.31 2.31 0 0122 4v7a2.31 2.31 0 01-2.33 2H17" />
-                    </svg>
-                    <svg v-else-if="useCase.icon === 'card' || useCase.title === '证件办理' || useCase.title === 'ID Document Processing'" 
-                      xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2" />
-                    </svg>
-                    <svg v-else-if="useCase.icon === 'briefcase' || useCase.title === '求职应聘' || useCase.title === 'Job Applications'" 
-                      xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                    </svg>
-                    <svg v-else-if="useCase.icon === 'academic' || useCase.title === '学生证件' || useCase.title === 'Student ID Documents'" 
-                      xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222" />
-                    </svg>
-                    <svg v-else 
-                      xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
-                    </svg>
-                  </div>
-                  
-                  <h4 class="text-lg font-semibold mb-2 text-gray-800">{{ useCase.title }}</h4>
-                  <p class="text-gray-600">{{ useCase.description }}</p>
-                </div>
-              </div>
-            </div>
-            
-            <!-- 产品图片展示 -->
-            <div>
-              <h3 class="text-2xl font-bold mb-4 text-gray-800">{{ t('productDetail.productShowcase') }}</h3>
-              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div 
-                  v-for="(image, index) in product.images" 
-                  :key="index" 
-                  class="rounded-xl overflow-hidden aspect-[4/3] relative group cursor-pointer hover:shadow-lg transition-all duration-300"
-                  @click="openImageViewer(index)"
-                >
-                  <img 
-                    :src="image" 
-                    :alt="`${product.title} - 图片 ${index + 1}`" 
-                    class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" 
-                  />
-                  <!-- 图片悬浮效果 -->
-                  <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                    <div class="bg-white/20 backdrop-blur-sm rounded-full p-3 transform scale-0 group-hover:scale-100 transition-transform duration-300">
-                      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m4-3H6" />
-                      </svg>
-                    </div>
-                    <!-- 图片序号指示器 -->
-                    <div class="absolute bottom-2 right-2 bg-black/60 text-white text-xs px-2 py-1 rounded-full">
-                      {{ t('productDetail.photoIndex', { current: index + 1, total: product.images.length }) }}
-                    </div>
-                  </div>
-                </div>
-              </div>
-              
-              <!-- 图片查看器组件 -->
-              <ImageViewer 
-                :images="product.images" 
-                :initial-index="currentImageIndex" 
-                :is-open="isImageViewerOpen" 
-                @close="closeImageViewer"
-              />
-            </div>
-          </div>
-          
-          <!-- 技术规格 -->
-          <div v-if="activeTab === 'specs'" class="space-y-8">
-            <div class="card p-6">
-              <h3 class="text-xl font-bold mb-4 text-gray-800">{{ t('productDetail.detailedSpecs') }}</h3>
-              <div class="space-y-6">
-                <div v-for="(category, catIndex) in product.specCategories" :key="catIndex">
-                  <h4 class="text-lg font-semibold mb-3 pb-2 border-b border-gray-100">{{ category.name }}</h4>
-                  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div v-for="(spec, specIndex) in category.items" :key="specIndex" class="flex justify-between">
-                      <span class="text-gray-600">{{ spec.name }}</span>
-                      <span class="font-medium text-gray-900">{{ spec.value }}</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          
-          <!-- 用户评价 -->
-          <div v-if="activeTab === 'reviews'" class="space-y-8">
-            <div class="flex items-center justify-between mb-6">
-              <h3 class="text-2xl font-bold text-gray-800">{{ t('productDetail.userReviews') }}</h3>
-              <div class="flex items-center">
-                <div class="text-3xl font-bold text-primary-600 mr-2">{{ product.rating }}</div>
-                <div class="flex items-center">
-                  <!-- 星星评分 -->
-                  <div class="flex text-yellow-400">
-                    <svg v-for="i in 5" :key="i" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" :class="i <= Math.floor(product.rating) ? 'text-yellow-400' : 'text-gray-300'" viewBox="0 0 20 20" fill="currentColor">
-                      <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118l-2.8-2.034c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                    </svg>
-                  </div>
-                  <span class="text-gray-600 ml-2">({{ t('productDetail.reviewCount', { n: product.reviewCount }) }})</span>
-                </div>
-              </div>
-            </div>
-            
-            <!-- 用户评价列表 -->
-            <div class="space-y-6">
-              <div v-for="review in product.reviews" :key="review.id" class="card p-6">
-                <div class="flex justify-between mb-3">
-                  <div class="flex items-center">
-                    <div class="w-10 h-10 rounded-full bg-gray-200 overflow-hidden mr-3">
-                      <img v-if="review.userAvatar" :src="review.userAvatar" alt="用户头像" class="w-full h-full object-cover" />
-                      <div v-else class="w-full h-full flex items-center justify-center text-gray-500 font-bold">
-                        {{ review.userName.charAt(0).toUpperCase() }}
-                      </div>
-                    </div>
-                    <div>
-                      <div class="font-medium">{{ review.userName }}</div>
-                      <div class="text-gray-500 text-sm">{{ review.date }}</div>
-                    </div>
-                  </div>
-                  <div class="flex text-yellow-400">
-                    <svg v-for="i in 5" :key="i" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" :class="i <= review.rating ? 'text-yellow-400' : 'text-gray-300'" viewBox="0 0 20 20" fill="currentColor">
-                      <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118l-2.8-2.034c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                    </svg>
-                  </div>
-                </div>
-                <p class="text-gray-700">{{ review.content }}</p>
-              </div>
-            </div>
-          </div>
-          
-          <!-- 常见问题 -->
-          <div v-if="activeTab === 'faq'" class="space-y-6">
-            <h3 class="text-2xl font-bold mb-4 text-gray-800">{{ t('productDetail.commonQuestions') }}</h3>
-            <div class="space-y-4">
-              <div v-for="(faq, index) in product.faqs" :key="index" class="card p-6 hover:border-primary-100">
-                <div class="font-semibold text-lg mb-2">{{ faq.question }}</div>
-                <p class="text-gray-700">{{ faq.answer }}</p>
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
-    </section>
+    </nav>
 
-    <!-- 相关产品推荐 -->
-    <section class="section bg-gray-50 relative overflow-hidden">
-      <!-- 背景装饰 -->
-      <div class="absolute -bottom-40 -left-40 w-96 h-96 bg-primary-50 rounded-full opacity-50"></div>
-      
-      <div class="container-custom relative z-10">
-        <div class="text-center mb-10">
-          <h2 class="mb-4 text-gray-800">{{ t('productDetail.relatedProductsTitle') }}</h2>
-          <p class="text-gray-600 text-xl max-w-2xl mx-auto">{{ t('productDetail.relatedProductsDesc') }}</p>
-        </div>
-        
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div 
-            v-for="relatedProduct in relatedProducts" 
-            :key="relatedProduct.id" 
-            class="card glow-effect hover:border-primary-100 cursor-pointer transition-all duration-300"
+    <!-- Main + Sidebar -->
+    <div class="container-custom">
+      <div class="xl:grid xl:grid-cols-[1fr_300px] xl:gap-16">
+        <main class="min-w-0">
+
+          <!-- Overview -->
+          <section id="overview" class="py-20 border-b border-gray-100">
+            <span class="pd-eyebrow !text-primary-600">{{ t('productDetail.sections.overview') }}</span>
+            <h2 class="pd-section-title">{{ t('productDetail.productIntro') }}</h2>
+            <p class="pd-section-desc !max-w-3xl">{{ product.detailedDescription }}</p>
+            <div v-if="product.htmlContent" class="prose-product mt-10 max-w-3xl" v-html="product.htmlContent"></div>
+          </section>
+
+          <!-- Features -->
+          <section v-if="product.features.length" id="features" class="py-20 border-b border-gray-100">
+            <span class="pd-eyebrow !text-primary-600">{{ t('productDetail.sections.features') }}</span>
+            <h2 class="pd-section-title">{{ t('productDetail.coreFeatures') }}</h2>
+            <p class="pd-section-desc">{{ t('productDetail.featuresDesc') }}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-12">
+              <div
+                v-for="(feature, index) in product.features"
+                :key="index"
+                class="pd-feature-card"
+                :class="index === 0 ? 'sm:col-span-2 sm:p-9' : ''"
+              >
+                <div class="flex items-start gap-4">
+                  <div class="w-1 h-full min-h-[2rem] bg-primary-500 rounded-full flex-shrink-0 self-stretch"></div>
+                  <div>
+                    <h3 class="text-base font-semibold text-gray-900 leading-snug">{{ feature }}</h3>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Capabilities — dark section -->
+          <section v-if="product.capabilities?.length" id="capabilities" class="pd-cap-section py-20 -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8">
+            <div class="absolute inset-0 circuit-bg opacity-10"></div>
+            <div class="absolute inset-0 dot-grid opacity-20"></div>
+            <div class="relative z-10">
+            <span class="pd-eyebrow">{{ t('productDetail.sections.capabilities') }}</span>
+            <h2 class="text-3xl md:text-4xl font-bold tracking-tight mb-4">{{ t('productDetail.capabilities') }}</h2>
+            <p class="text-primary-100/80 text-lg max-w-2xl mb-12">{{ t('productDetail.capabilitiesDesc') }}</p>
+            <div class="space-y-4">
+              <div
+                v-for="(cap, index) in product.capabilities"
+                :key="index"
+                class="pd-cap-card"
+              >
+                <div class="flex flex-col md:flex-row md:items-start gap-6">
+                  <div class="text-primary-300/60 font-mono text-sm flex-shrink-0 w-8">{{ String(index + 1).padStart(2, '0') }}</div>
+                  <div class="flex-1">
+                    <h3 class="text-xl font-semibold text-white mb-3">{{ cap.title }}</h3>
+                    <p v-if="cap.description" class="text-primary-100/70 leading-relaxed mb-5">{{ cap.description }}</p>
+                    <div v-if="cap.items?.length" class="flex flex-wrap gap-2">
+                      <span
+                        v-for="(item, i) in cap.items"
+                        :key="i"
+                        class="px-3 py-1.5 text-xs font-medium bg-white/10 border border-white/15 rounded-md text-primary-100"
+                      >
+                        {{ item }}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            </div>
+          </section>
+
+          <!-- Workflow -->
+          <section v-if="product.workflow?.length" id="workflow" class="py-20 border-b border-gray-100">
+            <span class="pd-eyebrow !text-primary-600">{{ t('productDetail.sections.workflow') }}</span>
+            <h2 class="pd-section-title">{{ t('productDetail.workflow') }}</h2>
+            <p class="pd-section-desc">{{ t('productDetail.workflowDesc') }}</p>
+            <div class="relative mt-14 hidden md:block">
+              <div class="absolute top-5 left-[8%] right-[8%] h-px bg-primary-200"></div>
+              <div class="grid" :style="{ gridTemplateColumns: `repeat(${product.workflow.length}, 1fr)` }">
+                <div v-for="step in product.workflow" :key="step.step" class="pd-workflow-step relative">
+                  <div class="w-10 h-10 rounded-full border-2 border-primary-600 bg-white flex items-center justify-center text-sm font-bold text-primary-600 mb-4 z-10 relative">
+                    {{ step.step }}
+                  </div>
+                  <h3 class="text-sm font-semibold text-gray-900 mb-2 px-2">{{ step.title }}</h3>
+                  <p class="text-xs text-gray-500 leading-relaxed px-2">{{ step.description }}</p>
+                </div>
+              </div>
+            </div>
+            <div class="mt-10 md:hidden space-y-6">
+              <div v-for="step in product.workflow" :key="step.step" class="flex gap-4">
+                <div class="w-8 h-8 rounded-full bg-primary-600 text-white flex items-center justify-center text-xs font-bold flex-shrink-0">{{ step.step }}</div>
+                <div>
+                  <h3 class="font-semibold text-gray-900 mb-1">{{ step.title }}</h3>
+                  <p class="text-sm text-gray-500 leading-relaxed">{{ step.description }}</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Use cases -->
+          <section v-if="product.useCases?.length" id="scenarios" class="py-20 border-b border-gray-100">
+            <span class="pd-eyebrow !text-primary-600">{{ t('productDetail.sections.scenarios') }}</span>
+            <h2 class="pd-section-title">{{ t('productDetail.applicationScenarios') }}</h2>
+            <p class="pd-section-desc">{{ t('productDetail.scenariosDescription') }}</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-12">
+              <div v-for="(useCase, index) in product.useCases" :key="index" class="pd-usecase-card">
+                <div class="flex items-center gap-3 mb-4">
+                  <div class="w-9 h-9 rounded-lg bg-primary-50 flex items-center justify-center text-primary-600">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" :d="getUseCaseIcon(useCase.icon)" />
+                    </svg>
+                  </div>
+                  <h3 class="font-semibold text-gray-900">{{ useCase.title }}</h3>
+                </div>
+                <p class="text-gray-500 text-sm leading-relaxed">{{ useCase.description }}</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Advantages -->
+          <section v-if="product.advantages?.length" id="advantages" class="py-20 border-b border-gray-100 bg-gray-50 -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-4xl">
+              <span class="pd-eyebrow !text-primary-600">{{ t('productDetail.sections.advantages') }}</span>
+              <h2 class="pd-section-title">{{ t('productDetail.advantages') }}</h2>
+              <p class="pd-section-desc">{{ t('productDetail.advantagesDesc') }}</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-px bg-primary-100 border border-gray-200 rounded-2xl overflow-hidden mt-12">
+              <div v-for="(adv, index) in product.advantages" :key="index" class="bg-white p-8">
+                <h3 class="font-semibold text-gray-900 mb-3">{{ adv.title }}</h3>
+                <p class="text-gray-500 text-sm leading-relaxed">{{ adv.description }}</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Deliverables -->
+          <section v-if="product.deliverables?.length || product.targetCustomers?.length" id="deliverables" class="py-20 border-b border-gray-100">
+            <span class="pd-eyebrow !text-primary-600">{{ t('productDetail.sections.deliverables') }}</span>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mt-4">
+              <div v-if="product.deliverables?.length">
+                <h2 class="text-2xl font-bold text-gray-900 mb-8">{{ t('productDetail.deliverables') }}</h2>
+                <ul class="space-y-0 border border-gray-200 rounded-xl overflow-hidden divide-y divide-gray-100">
+                  <li v-for="(item, index) in product.deliverables" :key="index" class="flex items-center gap-4 px-5 py-4 bg-white hover:bg-gray-50 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-primary-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span class="text-gray-700 text-sm">{{ item }}</span>
+                  </li>
+                </ul>
+              </div>
+              <div v-if="product.targetCustomers?.length">
+                <h2 class="text-2xl font-bold text-gray-900 mb-8">{{ t('productDetail.targetCustomers') }}</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div
+                    v-for="(customer, index) in product.targetCustomers"
+                    :key="index"
+                    class="px-4 py-3.5 bg-gray-50 border border-gray-200 rounded-xl text-sm text-gray-700 font-medium"
+                  >
+                    {{ customer }}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Specs -->
+          <section v-if="product.specCategories?.length" id="specs" class="py-20 border-b border-gray-100">
+            <span class="pd-eyebrow !text-primary-600">{{ t('productDetail.sections.specs') }}</span>
+            <h2 class="pd-section-title">{{ t('productDetail.detailedSpecs') }}</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-12">
+              <div v-for="(category, catIndex) in product.specCategories" :key="catIndex" class="border border-gray-200 rounded-2xl p-7">
+                <h3 class="text-sm font-semibold text-gray-900 uppercase tracking-wider mb-5 pb-4 border-b border-gray-100">{{ category.name }}</h3>
+                <div>
+                  <div v-for="(spec, specIndex) in category.items" :key="specIndex" class="pd-spec-row">
+                    <span class="text-gray-500 text-sm">{{ spec.name }}</span>
+                    <span class="font-medium text-gray-900 text-sm text-right ml-6">{{ spec.value }}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Gallery -->
+          <section v-if="product.images.length > 1" id="gallery" class="py-20 border-b border-gray-100">
+            <span class="pd-eyebrow !text-primary-600">{{ t('productDetail.sections.gallery') }}</span>
+            <h2 class="pd-section-title">{{ t('productDetail.productShowcase') }}</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-12">
+              <div
+                v-for="(image, index) in product.images"
+                :key="index"
+                class="aspect-[4/3] rounded-xl overflow-hidden cursor-pointer group ring-1 ring-gray-200"
+                @click="openImageViewer(index)"
+              >
+                <img :src="image" :alt="`${product.title} - ${index + 1}`" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+              </div>
+            </div>
+            <ImageViewer :images="product.images" :initial-index="currentImageIndex" :is-open="isImageViewerOpen" @close="closeImageViewer" />
+          </section>
+
+          <!-- Reviews -->
+          <section v-if="product.reviews?.length" id="reviews" class="py-20 border-b border-gray-100">
+            <span class="pd-eyebrow !text-primary-600">{{ t('productDetail.sections.reviews') }}</span>
+            <div class="flex items-end justify-between mb-12 flex-wrap gap-4">
+              <h2 class="pd-section-title">{{ t('productDetail.userReviews') }}</h2>
+              <div class="flex items-baseline gap-2">
+                <span class="text-4xl font-bold text-gray-900 tabular-nums">{{ product.rating }}</span>
+                <span class="text-gray-400 text-sm">/ 5 · {{ t('productDetail.reviewCount', { n: product.reviewCount }) }}</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div v-for="review in product.reviews" :key="review.id" class="pd-quote py-2">
+                <p class="text-gray-700 leading-relaxed mb-5 text-[15px]">"{{ review.content }}"</p>
+                <div class="flex items-center gap-3">
+                  <div class="w-8 h-8 rounded-full bg-primary-600 text-white flex items-center justify-center text-xs font-semibold">
+                    {{ review.userName.charAt(0) }}
+                  </div>
+                  <div>
+                    <div class="text-sm font-semibold text-gray-900">{{ review.userName }}</div>
+                    <div class="text-xs text-gray-400">{{ review.date }}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- FAQ -->
+          <section v-if="product.faqs?.length" id="faq" class="py-20">
+            <span class="pd-eyebrow !text-primary-600">{{ t('productDetail.sections.faq') }}</span>
+            <h2 class="pd-section-title mb-10">{{ t('productDetail.commonQuestions') }}</h2>
+            <div class="space-y-3 max-w-3xl">
+              <div
+                v-for="(faq, index) in product.faqs"
+                :key="index"
+                class="pd-faq-item"
+                :class="{ open: openFaqIndex === index }"
+              >
+                <button @click="toggleFaq(index)" class="w-full px-6 py-5 flex items-center justify-between text-left">
+                  <span class="font-medium text-gray-900 pr-6 text-[15px]">{{ faq.question }}</span>
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-400 flex-shrink-0 transition-transform duration-200" :class="openFaqIndex === index ? 'rotate-180' : ''" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </button>
+                <div class="overflow-hidden transition-all duration-300" :class="openFaqIndex === index ? 'max-h-96' : 'max-h-0'">
+                  <p class="px-6 pb-5 text-gray-500 text-sm leading-relaxed">{{ faq.answer }}</p>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+
+        <!-- Sticky sidebar -->
+        <aside class="hidden xl:block">
+          <div class="sticky top-20 py-8">
+            <div class="pd-sidebar">
+              <div class="p-6 border-b border-gray-100">
+                <div class="text-xs text-gray-400 uppercase tracking-wider mb-2">{{ getCategoryName(product.categoryId) }}</div>
+                <h3 class="font-bold text-gray-900 text-lg leading-snug mb-4">{{ product.title }}</h3>
+                <div v-if="product.isFree" class="text-2xl font-bold text-gray-900">{{ t('productDetail.freeToUse') }}</div>
+                <div v-else-if="product.price > 0" class="flex items-baseline gap-1">
+                  <span class="text-2xl font-bold text-gray-900">¥{{ product.price }}</span>
+                  <span class="text-gray-400 text-sm">{{ product.pricingModel }}</span>
+                </div>
+                <div v-else class="text-xl font-bold text-gray-900">{{ t('productDetail.customPricing') }}</div>
+              </div>
+              <div v-if="sidebarFeatures.length" class="p-6 border-b border-gray-100">
+                <div class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-4">{{ t('productDetail.coreFeatures') }}</div>
+                <ul class="space-y-2.5">
+                  <li v-for="(f, i) in sidebarFeatures" :key="i" class="flex items-start gap-2 text-sm text-gray-600">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-primary-600 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    {{ f }}
+                  </li>
+                </ul>
+              </div>
+              <div v-if="product.deliverables?.length" class="px-6 py-4 border-b border-gray-100 bg-gray-50">
+                <div class="text-xs text-gray-400">{{ t('productDetail.includes') }}</div>
+                <div class="text-sm font-semibold text-gray-700 mt-0.5">{{ product.deliverables.length }} {{ t('productDetail.sections.deliverables') }}</div>
+              </div>
+              <div class="p-6 space-y-3">
+                <router-link to="/about" class="block w-full text-center px-4 py-3 bg-primary-600 text-white rounded-lg text-sm font-semibold hover:bg-primary-700 transition-colors">
+                  {{ t('productDetail.contactSales') }}
+                </router-link>
+                <a
+                  v-if="hasDemoUrl"
+                  :href="product.demoUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="block w-full text-center px-4 py-3 border border-gray-200 text-gray-700 rounded-lg text-sm font-medium hover:bg-gray-50 transition-colors"
+                >
+                  {{ product.isFree ? t('productDetail.tryNow') : t('productDetail.viewDemo') }}
+                </a>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- Related -->
+    <section class="border-t border-gray-200 bg-gray-50 py-20">
+      <div class="container-custom">
+        <h2 class="text-2xl font-bold text-gray-900 mb-2">{{ t('productDetail.relatedProductsTitle') }}</h2>
+        <p class="text-gray-500 mb-10">{{ t('productDetail.relatedProductsDesc') }}</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div
+            v-for="relatedProduct in relatedProducts"
+            :key="relatedProduct.id"
+            class="bg-white border border-gray-200 rounded-2xl overflow-hidden cursor-pointer hover:shadow-lg hover:border-gray-300 transition-all group"
             @click="handleProductClick(relatedProduct.id)"
           >
-            <!-- 图片部分 -->
-            <div class="h-48 bg-gray-100 overflow-hidden relative">
-              <img 
-                :src="relatedProduct.image" 
-                :alt="relatedProduct.title" 
-                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" 
-              />
-              
-              <div class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm rounded-full px-3 py-1 text-xs text-primary-700 font-medium border border-primary-100 shadow-sm">
-                {{ getCategoryName(relatedProduct.categoryId) }}
-              </div>
+            <div class="h-44 overflow-hidden">
+              <img :src="relatedProduct.image" :alt="relatedProduct.title" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
             </div>
-            
             <div class="p-6">
-              <h3 class="text-xl font-bold mb-2 hover:text-primary-600 transition-colors">
-                {{ relatedProduct.title }}
-              </h3>
-              
-              <p class="text-gray-600 mb-4 line-clamp-2">{{ relatedProduct.description }}</p>
-              
-              <button 
-                class="btn-primary-outline btn-sm inline-flex items-center group hover:bg-primary-50 active:bg-primary-100"
-                @click.stop="handleProductClick(relatedProduct.id)"
-              >
-                {{ t('productDetail.learnMore') }}
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1.5 transition-transform duration-200 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                </svg>
-              </button>
+              <div class="text-xs text-gray-400 uppercase tracking-wider mb-2">{{ getCategoryName(relatedProduct.categoryId) }}</div>
+              <h3 class="font-bold text-gray-900 mb-2 group-hover:text-primary-600 transition-colors">{{ relatedProduct.title }}</h3>
+              <p class="text-gray-500 text-sm line-clamp-2">{{ relatedProduct.description }}</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 咨询和联系部分 -->
-    <section class="section bg-gradient-to-r from-primary-700 to-primary-500 text-white relative overflow-hidden">
-      <!-- 背景元素 -->
-      <div class="absolute inset-0 dot-grid opacity-10"></div>
+    <!-- CTA -->
+    <section class="pd-cta py-24">
       <div class="absolute inset-0 circuit-bg opacity-10"></div>
-      
-      <!-- 装饰性光晕 - 与头部保持一致 -->
-      <div class="absolute -top-20 -left-20 w-64 h-64 bg-primary-400/30 rounded-full blur-3xl opacity-40"></div>
-      <div class="absolute -bottom-20 -right-20 w-64 h-64 bg-secondary-400/30 rounded-full blur-3xl opacity-40"></div>
-      
-      <div class="container-custom relative z-10">
-        <div class="card-glass bg-white/10 backdrop-blur-md border border-white/20 p-8 md:p-12 rounded-2xl overflow-hidden relative">
-          <div class="text-center mb-8">
-            <div class="inline-block px-4 py-1 mb-4 rounded-full bg-white/20 backdrop-blur-sm text-white text-sm font-medium">
-              <span class="flex items-center">
-                <span class="inline-block w-2 h-2 rounded-full bg-white mr-2 animate-pulse"></span>
-                {{ t('productDetail.customConsultation') }}
-              </span>
-            </div>
-            
-            <h2 class="mb-4 text-white">{{ t('productDetail.needCustomSolution') }}</h2>
-            <p class="text-white/90 text-xl max-w-2xl mx-auto mb-8">
-              {{ t('productDetail.customSolutionDesc') }}
-            </p>
-            
-            <div class="flex flex-col sm:flex-row gap-4 justify-center">
-              <button class="btn bg-white text-primary-600 hover:bg-gray-100 transition-all shadow-lg hover:shadow-xl hover:-translate-y-1 active:translate-y-0">
-                {{ t('productDetail.consultNow') }}
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-1 inline-block" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
-                </svg>
-              </button>
-              
-              <router-link to="/about" class="btn btn-outline border-white text-white hover:bg-white/10 hover:shadow-lg hover:-translate-y-1 transition-all active:translate-y-0">
-                {{ t('productDetail.learnAboutServices') }}
-              </router-link>
-            </div>
-          </div>
+      <div class="absolute inset-0 dot-grid opacity-10"></div>
+      <div class="container-custom relative z-10 text-center">
+        <h2 class="text-3xl md:text-4xl font-bold tracking-tight mb-4 text-white">{{ t('productDetail.needCustomSolution') }}</h2>
+        <p class="text-white/80 text-lg max-w-xl mx-auto mb-10">{{ t('productDetail.customSolutionDesc') }}</p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <router-link to="/about" class="inline-flex items-center justify-center px-8 py-3.5 bg-white text-primary-600 rounded-lg font-semibold text-sm hover:bg-gray-100 transition-colors shadow-lg">
+            {{ t('productDetail.consultNow') }}
+          </router-link>
+          <router-link to="/products" class="inline-flex items-center justify-center px-8 py-3.5 border border-white/30 text-white/90 rounded-lg font-medium text-sm hover:bg-white/10 transition-colors">
+            {{ t('productDetail.backToProducts') }}
+          </router-link>
         </div>
       </div>
     </section>
@@ -445,228 +448,182 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted, watch } from 'vue'
+import { ref, computed, nextTick, onMounted, onUnmounted, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import ImageViewer from '@/components/ImageViewer.vue'
 import { getProductById, getRelatedProducts as fetchRelatedProducts } from '@/services/productService'
 
-const { t, locale, availableLocales } = useI18n()
+const { t, locale } = useI18n()
 const route = useRoute()
 const router = useRouter()
 
-// 产品数据
-const product = ref({
-  id: '',
-  title: '',
-  categoryId: '',
-  shortDescription: '',
-  detailedDescription: '',
-  image: '',
-  images: [],
-  isFree: false,
-  price: 0,
-  pricingModel: '',
-  rating: 0,
-  reviewCount: 0,
-  features: [],
-  specs: [],
-  specCategories: [],
-  useCases: [],
-  reviews: [],
-  faqs: []
-})
+const emptyProduct = {
+  id: '', title: '', categoryId: '', shortDescription: '', detailedDescription: '',
+  description: '', image: '', images: [], isFree: false, price: 0, pricingModel: '',
+  rating: 0, reviewCount: 0, demoUrl: '#', features: [], specs: {}, specCategories: [],
+  useCases: [], reviews: [], faqs: [], capabilities: [], workflow: [],
+  deliverables: [], targetCustomers: [], advantages: [], htmlContent: ''
+}
 
-// 图片查看器状态
+const product = ref({ ...emptyProduct })
+const activeImageIndex = ref(0)
+const activeSection = ref('overview')
+const openFaqIndex = ref(0)
 const isImageViewerOpen = ref(false)
 const currentImageIndex = ref(0)
 
-// 获取产品数据
-const fetchProductData = (productId) => {
-  console.log(`开始获取产品数据: ${productId}`)
-  console.log(`当前时间: ${new Date().toISOString()}`)
-  
-  // 根据当前语言获取产品数据
-  const currentLocale = locale.value === 'en' ? 'en' : 'zh-CN'
-  
-  try {
-    // 从 markdown 服务获取产品数据
-    const productData = getProductById(productId, currentLocale)
-    
-    if (productData) {
-      console.log(`成功获取产品数据: ${productId}`)
-      product.value = productData
-    } else {
-      console.error(`未找到产品: ${productId}`)
-      // 重定向到产品列表页
-      router.push('/products')
-      return
-    }
-    
-    // 更新结构化数据
-    updateStructuredData()
-  } catch (error) {
-    console.error(`获取产品数据出错: ${error.message}`)
-    // 显示错误信息
-    product.value.title = t('productDetail.errorTitle')
-    product.value.description = t('productDetail.errorDescription')
+const activeImage = computed(() => product.value.images[activeImageIndex.value] || product.value.image)
+const hasDemoUrl = computed(() => product.value.demoUrl && product.value.demoUrl !== '#')
+const sidebarFeatures = computed(() => product.value.features?.slice(0, 5) || [])
+
+const heroMetrics = computed(() => {
+  const specs = product.value.specs || {}
+  const specEntries = Object.entries(specs)
+  const metrics = [
+    { value: product.value.features?.length || '—', label: t('productDetail.metricCapabilities') },
+    { value: product.value.rating || '—', label: t('productDetail.metricRating') },
+    { value: product.value.isFree ? t('productDetail.freeToUse') : product.value.price > 0 ? `¥${product.value.price}` : t('productDetail.customPricing'), label: t('productDetail.metricService') }
+  ]
+  if (specEntries.length > 0) {
+    metrics.splice(1, 0, { value: specEntries[0][1], label: specEntries[0][0] })
   }
-}
+  return metrics.slice(0, 4)
+})
 
-// 监听路由参数变化
-watch(() => route.params.id, (newId, oldId) => {
-  if (newId && newId !== oldId) {
-    console.log(`路由参数变化: ${oldId} -> ${newId}`)
-    fetchProductData(newId)
-    // 滚动到页面顶部
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    })
-  }
-}, { immediate: true })
-
-// 打开图片查看器
-const openImageViewer = (index) => {
-  currentImageIndex.value = index
-  isImageViewerOpen.value = true
-  // 添加禁止滚动类
-  document.body.classList.add('overflow-hidden')
-}
-
-// 关闭图片查看器
-const closeImageViewer = () => {
-  isImageViewerOpen.value = false
-  // 移除禁止滚动类
-  document.body.classList.remove('overflow-hidden')
-}
-
-// 标签页数据
-const tabs = [
-  { id: 'details', name: 'productDetail.tabs.details' },
-  { id: 'specs', name: 'productDetail.tabs.specs' },
-  { id: 'reviews', name: 'productDetail.tabs.reviews' },
-  { id: 'faq', name: 'productDetail.tabs.faq' }
+const sectionDefs = [
+  { id: 'overview', label: 'productDetail.sections.overview', check: () => true },
+  { id: 'features', label: 'productDetail.sections.features', check: () => product.value.features?.length },
+  { id: 'capabilities', label: 'productDetail.sections.capabilities', check: () => product.value.capabilities?.length },
+  { id: 'workflow', label: 'productDetail.sections.workflow', check: () => product.value.workflow?.length },
+  { id: 'scenarios', label: 'productDetail.sections.scenarios', check: () => product.value.useCases?.length },
+  { id: 'advantages', label: 'productDetail.sections.advantages', check: () => product.value.advantages?.length },
+  { id: 'deliverables', label: 'productDetail.sections.deliverables', check: () => product.value.deliverables?.length || product.value.targetCustomers?.length },
+  { id: 'specs', label: 'productDetail.sections.specs', check: () => product.value.specCategories?.length },
+  { id: 'gallery', label: 'productDetail.sections.gallery', check: () => product.value.images?.length > 1 },
+  { id: 'reviews', label: 'productDetail.sections.reviews', check: () => product.value.reviews?.length },
+  { id: 'faq', label: 'productDetail.sections.faq', check: () => product.value.faqs?.length }
 ]
-const activeTab = ref('details')
 
-// 相关产品 - 从服务获取
+const visibleSections = computed(() => sectionDefs.filter(s => s.check()))
+
 const relatedProducts = computed(() => {
   const currentLocale = locale.value === 'en' ? 'en' : 'zh-CN'
   return fetchRelatedProducts(product.value.id, currentLocale, 3)
 })
 
-// 处理产品点击
-const handleProductClick = (productId) => {
-  // 如果点击的是当前产品，不做任何操作
-  if (productId === product.value.id) return
-  
-  // 使用 router.push 进行导航
-  router.push(`/products/${productId}`)
+const useCaseIcons = {
+  check: 'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z',
+  document: 'M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z',
+  business: 'M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4',
+  finance: 'M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z',
+  marketing: 'M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z',
+  template: 'M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z',
+  card: 'M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2',
+  briefcase: 'M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z',
+  default: 'M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2'
 }
 
-// 获取分类名称的方法
-const getCategoryName = (categoryId) => {
-  // 使用国际化翻译
-  return t(`products.filter.categories.${categoryId}`)
+const getUseCaseIcon = (icon) => useCaseIcons[icon] || useCaseIcons.default
+
+const updatePageMeta = () => {
+  const title = `${product.value.title} - leepm`
+  const description = product.value.description || product.value.shortDescription
+  document.title = title
+
+  const metaValues = [
+    ['meta[name="description"]', description],
+    ['meta[property="og:title"]', title],
+    ['meta[property="og:description"]', description],
+    ['meta[name="twitter:title"]', title],
+    ['meta[name="twitter:description"]', description]
+  ]
+  metaValues.forEach(([selector, content]) => {
+    document.querySelector(selector)?.setAttribute('content', content)
+  })
 }
 
-// 更新结构化数据
-const updateStructuredData = () => {
-  // 移除之前的结构化数据脚本
-  const oldScripts = document.querySelectorAll('script[data-structured-data]')
-  oldScripts.forEach(script => script.remove())
-  
-  // 产品结构化数据
-  const productSchema = {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    "name": product.value.title,
-    "description": product.value.description,
-    "image": product.value.image,
-    "offers": {
-      "@type": "Offer",
-      "price": product.value.isFree ? "0" : product.value.price,
-      "priceCurrency": "CNY",
-      "availability": "https://schema.org/InStock"
+const fetchProductData = (productId) => {
+  const currentLocale = locale.value === 'en' ? 'en' : 'zh-CN'
+  const productData = getProductById(productId, currentLocale)
+  if (productData) {
+    product.value = productData
+    activeImageIndex.value = 0
+    openFaqIndex.value = 0
+    updateStructuredData()
+    nextTick(updatePageMeta)
+  } else {
+    router.push('/products')
+  }
+}
+
+const scrollToSection = (sectionId) => {
+  activeSection.value = sectionId
+  const el = document.getElementById(sectionId)
+  if (el) {
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 56, behavior: 'smooth' })
+  }
+}
+
+const handleScroll = () => {
+  for (const section of [...visibleSections.value].reverse()) {
+    const el = document.getElementById(section.id)
+    if (el && el.getBoundingClientRect().top <= 100) {
+      activeSection.value = section.id
+      break
     }
   }
-  
-  // 面包屑导航结构化数据
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": t('nav.home'),
-        "item": "https://xiahua-ai.com"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": t('nav.products'),
-        "item": "https://xiahua-ai.com/products"
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "name": product.value.title,
-        "item": `https://xiahua-ai.com/products/${product.value.id}`
-      }
-    ]
-  }
-  
-  // 注入结构化数据
-  let productScript = document.createElement('script')
-  productScript.type = 'application/ld+json'
-  productScript.textContent = JSON.stringify(productSchema)
-  productScript.setAttribute('data-structured-data', 'product')
-  document.head.appendChild(productScript)
-  
-  let breadcrumbScript = document.createElement('script')
-  breadcrumbScript.type = 'application/ld+json'
-  breadcrumbScript.textContent = JSON.stringify(breadcrumbSchema)
-  breadcrumbScript.setAttribute('data-structured-data', 'breadcrumb')
-  document.head.appendChild(breadcrumbScript)
 }
 
+const toggleFaq = (index) => { openFaqIndex.value = openFaqIndex.value === index ? -1 : index }
+const openImageViewer = (index) => { currentImageIndex.value = index; isImageViewerOpen.value = true; document.body.classList.add('overflow-hidden') }
+const closeImageViewer = () => { isImageViewerOpen.value = false; document.body.classList.remove('overflow-hidden') }
+const handleProductClick = (id) => { if (id !== product.value.id) router.push(`/products/${id}`) }
+const getCategoryName = (categoryId) => t(`products.filter.categories.${categoryId}`)
+
+const updateStructuredData = () => {
+  document.querySelectorAll('script[data-structured-data]').forEach(s => s.remove())
+  const schemas = [
+    { '@context': 'https://schema.org', '@type': 'Product', name: product.value.title, description: product.value.description, image: product.value.image, url: `https://leepm.com/products/${product.value.id}`, brand: { '@type': 'Organization', name: t('common.appName') }, offers: { '@type': 'Offer', price: product.value.isFree ? '0' : product.value.price, priceCurrency: 'CNY', availability: 'https://schema.org/InStock', url: `https://leepm.com/products/${product.value.id}` } },
+    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: t('nav.home'), item: 'https://leepm.com/' },
+      { '@type': 'ListItem', position: 2, name: t('nav.products'), item: 'https://leepm.com/products' },
+      { '@type': 'ListItem', position: 3, name: product.value.title, item: `https://leepm.com/products/${product.value.id}` }
+    ]}
+  ]
+  schemas.forEach((schema, i) => {
+    const script = document.createElement('script')
+    script.type = 'application/ld+json'
+    script.textContent = JSON.stringify(schema)
+    script.setAttribute('data-structured-data', i === 0 ? 'product' : 'breadcrumb')
+    document.head.appendChild(script)
+  })
+}
+
+watch(() => route.params.id, (newId, oldId) => {
+  if (newId && newId !== oldId) { fetchProductData(newId); window.scrollTo({ top: 0 }) }
+}, { immediate: true })
+
+watch(locale, () => { if (route.params.id) fetchProductData(route.params.id) })
+
 onMounted(() => {
-  console.log('ProductDetailView 组件已挂载')
-  console.log(`当前路由参数: ${route.params.id}`)
-  
-  // 如果路由参数存在，获取产品数据
-  if (route.params.id) {
-    fetchProductData(route.params.id)
-  } else {
-    console.error('未找到产品ID参数')
-    router.push('/products') // 如果没有ID参数，重定向到产品列表页
-  }
+  window.addEventListener('scroll', handleScroll, { passive: true })
+  if (!route.params.id) router.push('/products')
+})
+
+onUnmounted(() => {
+  window.removeEventListener('scroll', handleScroll)
+  document.body.classList.remove('overflow-hidden')
 })
 </script>
 
 <style scoped>
-.hide-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-.hide-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-
-.btn-sm {
-  @apply px-3 py-1.5 text-sm;
-}
-
-.btn-primary-outline {
-  @apply text-primary-500 border border-primary-500 rounded-lg px-4 py-2 hover:bg-primary-50 transition-all duration-300 inline-flex items-center justify-center;
-}
-
+.hide-scrollbar::-webkit-scrollbar { display: none; }
+.hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 .line-clamp-2 {
   overflow: hidden;
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
 }
-</style> 
+</style>

@@ -63,7 +63,11 @@ const closeDropdown = (event) => {
 
 const switchLanguage = (lang) => {
   locale.value = lang
-  localStorage.setItem('language', lang)
+  try {
+    localStorage.setItem('language', lang)
+  } catch {
+    // 语言切换仍然生效，只是不在受限的浏览器环境中持久化
+  }
   isOpen.value = false
 }
 
@@ -75,4 +79,4 @@ onMounted(() => {
 onBeforeUnmount(() => {
   document.removeEventListener('click', closeDropdown)
 })
-</script> 
+</script>

@@ -1,25 +1,22 @@
 <script setup>
 import { RouterView } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import { watch, ref, nextTick } from 'vue'
+import { watch } from 'vue'
 import TheHeader from './components/layout/TheHeader.vue'
 import TheFooter from './components/layout/TheFooter.vue'
 
 const { locale } = useI18n()
-const key = ref(0)
 
-// 监听语言变化，重新渲染路由组件
-watch(locale, async () => {
-  // 增加key值触发RouterView重新渲染
-  key.value++
-})
+watch(locale, (newLocale) => {
+  document.documentElement.lang = newLocale
+}, { immediate: true })
 </script>
 
 <template>
   <div class="app">
     <TheHeader />
     <main>
-      <RouterView :key="key" />
+      <RouterView />
     </main>
     <TheFooter />
   </div>

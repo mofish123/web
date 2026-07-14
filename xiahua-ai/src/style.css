@@ -126,6 +126,137 @@
   background-size: 20px 20px;
 }
 
+/* Product detail markdown content */
+.prose-product h2 {
+  @apply text-2xl font-bold text-gray-800 mt-10 mb-4 pb-2 border-b border-gray-100;
+}
+
+.prose-product h3 {
+  @apply text-xl font-semibold text-gray-800 mt-8 mb-3;
+}
+
+.prose-product p {
+  @apply text-gray-600 leading-relaxed mb-4;
+}
+
+.prose-product ul {
+  @apply list-disc list-inside space-y-2 mb-6 text-gray-600;
+}
+
+.prose-product ol {
+  @apply list-decimal list-inside space-y-2 mb-6 text-gray-600;
+}
+
+.prose-product li {
+  @apply leading-relaxed;
+}
+
+.prose-product strong {
+  @apply font-semibold text-gray-800;
+}
+
+.prose-product blockquote {
+  @apply border-l-4 border-primary-400 pl-4 py-2 my-6 bg-primary-50/50 rounded-r-lg text-gray-700 italic;
+}
+
+.prose-product code {
+  @apply bg-gray-100 text-primary-700 px-1.5 py-0.5 rounded text-sm font-mono;
+}
+
+.prose-product a {
+  @apply text-primary-600 hover:text-primary-700 underline;
+}
+
+/* ── Product Detail — Enterprise Layout (brand-aligned) ── */
+.pd-hero {
+  @apply relative overflow-hidden bg-gradient-to-r from-primary-700 to-primary-500 text-white;
+}
+
+.pd-eyebrow {
+  @apply text-xs font-semibold tracking-[0.2em] uppercase text-primary-200 mb-4 block;
+}
+
+.pd-section-title {
+  @apply text-3xl md:text-4xl font-bold text-gray-900 tracking-tight leading-tight;
+}
+
+.pd-section-desc {
+  @apply text-gray-600 text-lg leading-relaxed mt-4 max-w-2xl;
+}
+
+.pd-metric-value {
+  @apply text-2xl md:text-3xl font-bold text-primary-700 tabular-nums tracking-tight;
+}
+
+.pd-metric-label {
+  @apply text-xs text-gray-500 mt-1 tracking-wide uppercase;
+}
+
+.pd-nav-link {
+  @apply relative px-1 py-4 text-sm font-medium text-gray-500 whitespace-nowrap transition-colors hover:text-primary-600;
+}
+
+.pd-nav-link.active {
+  @apply text-primary-600;
+}
+
+.pd-nav-link.active::after {
+  content: '';
+  @apply absolute bottom-0 left-0 right-0 h-0.5 bg-primary-500 rounded-full;
+}
+
+.pd-sidebar {
+  @apply bg-white border border-gray-100 rounded-2xl shadow-[0_8px_30px_rgba(59,130,246,0.08)] overflow-hidden;
+}
+
+.pd-feature-card {
+  @apply relative bg-white border border-gray-100 rounded-2xl p-7 transition-all duration-300;
+}
+
+.pd-feature-card:hover {
+  @apply border-primary-200 shadow-[0_12px_40px_rgba(59,130,246,0.08)] -translate-y-0.5;
+}
+
+.pd-cap-section {
+  @apply bg-gradient-to-br from-primary-900 via-primary-800 to-primary-950 text-white relative overflow-hidden;
+}
+
+.pd-cap-card {
+  @apply bg-white/[0.06] border border-white/10 rounded-2xl p-8 backdrop-blur-sm transition-all duration-300 hover:bg-white/[0.09] hover:border-primary-400/30;
+}
+
+.pd-workflow-step {
+  @apply relative flex flex-col items-center text-center flex-1 min-w-0;
+}
+
+.pd-usecase-card {
+  @apply bg-white border border-gray-100 rounded-2xl p-7 border-l-[3px] border-l-primary-500 transition-all hover:shadow-md hover:border-primary-100;
+}
+
+.pd-spec-row {
+  @apply flex justify-between items-center py-3.5 border-b border-gray-100 last:border-0;
+}
+
+.pd-faq-item {
+  @apply border border-gray-200 rounded-xl overflow-hidden transition-colors;
+}
+
+.pd-faq-item.open {
+  @apply border-primary-200 shadow-sm;
+}
+
+.pd-quote {
+  @apply relative pl-6 border-l-2 border-primary-200;
+}
+
+.pd-cta {
+  @apply bg-gradient-to-r from-primary-700 to-primary-500 text-white relative overflow-hidden;
+}
+
+.pd-metrics-strip {
+  @apply border-b border-gray-200 bg-gradient-to-b from-primary-50/60 to-white;
+}
+
 .shimmer {
   background: linear-gradient(90deg, 
     rgba(255, 255, 255, 0) 0%, 

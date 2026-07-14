@@ -14,13 +14,14 @@
 </template>
 
 <script setup>
-import { onMounted } from 'vue';
+import { onBeforeUnmount, onMounted, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 
-const { t } = useI18n();
+const { t, locale } = useI18n();
 
-// 添加结构化数据
-onMounted(() => {
+const scriptId = 'not-found-structured-data'
+
+const updateStructuredData = () => {
   // 注入BreadcrumbList结构化数据
   const breadcrumbSchema = {
     "@context": "https://schema.org",
@@ -30,7 +31,7 @@ onMounted(() => {
         "@type": "ListItem",
         "position": 1,
         "name": t('nav.home'),
-        "item": "https://xiahua-ai.com"
+        "item": "https://leepm.com/"
       },
       {
         "@type": "ListItem",
@@ -40,9 +41,17 @@ onMounted(() => {
     ]
   };
   
-  let script = document.createElement('script');
-  script.type = 'application/ld+json';
+  let script = document.getElementById(scriptId)
+  if (!script) {
+    script = document.createElement('script');
+    script.id = scriptId
+    script.type = 'application/ld+json';
+    document.head.appendChild(script);
+  }
   script.textContent = JSON.stringify(breadcrumbSchema);
-  document.head.appendChild(script);
-});
-</script> 
+}
+
+onMounted(updateStructuredData)
+watch(locale, updateStructuredData)
+onBeforeUnmount(() => document.getElementById(scriptId)?.remove())
+</script>

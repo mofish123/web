@@ -1,8 +1,21 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import { nextTick } from 'vue'
+import { nextTick, watch } from 'vue'
 import i18n from '../i18n'
 
 const { t } = i18n.global
+
+const setMeta = (selector, attribute, value) => {
+  let element = document.head.querySelector(selector)
+  if (!element) {
+    element = document.createElement('meta')
+    const [key, name] = attribute === 'property'
+      ? ['property', selector.match(/property="([^"]+)"/)?.[1]]
+      : ['name', selector.match(/name="([^"]+)"/)?.[1]]
+    if (name) element.setAttribute(key, name)
+    document.head.appendChild(element)
+  }
+  element.setAttribute('content', value)
+}
 
 // 添加updateMetaInfo方法，用于动态更新路由元信息
 const updateMetaInfo = (to) => {
@@ -12,8 +25,8 @@ const updateMetaInfo = (to) => {
     
     switch (to.name) {
       case 'home':
-        title = `${t('nav.home')} - ${t('home.hero.subtitle')}`
-        description = t('home.hero.description')
+        title = t('home.metaTitle')
+        description = t('home.metaDescription')
         break
       case 'products':
         title = `${t('nav.products')} - ${t('products.subtitle')}`
@@ -32,6 +45,10 @@ const updateMetaInfo = (to) => {
         title = `${t('nav.about')} - ${t('about.subtitle')}`
         description = t('about.description')
         break
+      case 'sitemap':
+        title = `${t('sitemapPage.title')} - leepm`
+        description = t('sitemapPage.description')
+        break
       case 'privacy':
         title = `${t('privacy.title')}`
         break
@@ -43,24 +60,38 @@ const updateMetaInfo = (to) => {
         description = t('notFound.description')
         break
       default:
-        title = "Xiaohua AI"
+        title = 'leepm'
     }
     
     nextTick(() => {
       document.title = title
       
       // 更新描述元标签
+      const metaDescription = description || title
       let descriptionMeta = document.querySelector('meta[name="description"]')
-      if (description) {
-        if (descriptionMeta) {
-          descriptionMeta.setAttribute('content', description)
-        } else {
-          descriptionMeta = document.createElement('meta')
-          descriptionMeta.setAttribute('name', 'description')
-          descriptionMeta.setAttribute('content', description)
-          document.head.appendChild(descriptionMeta)
-        }
+      if (descriptionMeta) {
+        descriptionMeta.setAttribute('content', metaDescription)
+      } else {
+        descriptionMeta = document.createElement('meta')
+        descriptionMeta.setAttribute('name', 'description')
+        descriptionMeta.setAttribute('content', metaDescription)
+        document.head.appendChild(descriptionMeta)
       }
+
+      const canonicalUrl = `https://leepm.com${to.path === '/' ? '/' : to.path}`
+      let canonical = document.head.querySelector('link[rel="canonical"]')
+      if (!canonical) {
+        canonical = document.createElement('link')
+        canonical.setAttribute('rel', 'canonical')
+        document.head.appendChild(canonical)
+      }
+      canonical.setAttribute('href', canonicalUrl)
+
+      setMeta('meta[property="og:title"]', 'property', title)
+      setMeta('meta[property="og:description"]', 'property', metaDescription)
+      setMeta('meta[property="og:url"]', 'property', canonicalUrl)
+      setMeta('meta[name="twitter:title"]', 'name', title)
+      setMeta('meta[name="twitter:description"]', 'name', metaDescription)
     })
   }
 }
@@ -112,6 +143,15 @@ const routes = [
     }
   },
   {
+    path: '/sitemap',
+    name: 'sitemap',
+    component: () => import('../views/SitemapView.vue'),
+    meta: {
+      title: '',
+      description: ''
+    }
+  },
+  {
     path: '/privacy',
     name: 'privacy',
     component: () => import('../views/PrivacyView.vue'),
@@ -146,6 +186,8 @@ const router = createRouter({
   scrollBehavior(to, from, savedPosition) {
     if (savedPosition) {
       return savedPosition
+    } else if (to.hash) {
+      return { el: to.hash, top: 96, behavior: 'smooth' }
     } else {
       return { top: 0 }
     }
@@ -162,4 +204,9 @@ router.afterEach((to) => {
   updateMetaInfo(to)
 })
 
-export default router 
+// 切换语言时路由没有变化，需要主动刷新标题和 SEO 元信息
+watch(i18n.global.locale, () => {
+  updateMetaInfo(router.currentRoute.value)
+})
+
+export default router

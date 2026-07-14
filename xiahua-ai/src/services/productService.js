@@ -13,6 +13,12 @@ const productModules = import.meta.glob('../content/products/*.md', {
   eager: true 
 })
 
+function localizeField(field, locale = 'zh-CN') {
+  if (!field) return ''
+  if (typeof field === 'string') return field
+  return field[locale] || field['zh-CN'] || ''
+}
+
 /**
  * 解析单个产品的数据
  * @param {Object} parsedData - Vite 插件预处理后的数据 { frontmatter, content, html }
@@ -100,6 +106,25 @@ function parseProductData(parsedData, locale = 'zh-CN') {
       ? (faq.answer[locale] || faq.answer['zh-CN'])
       : faq.answer
   }))
+
+  const capabilities = (data.capabilities || []).map(cap => ({
+    title: localizeField(cap.title, locale),
+    description: localizeField(cap.description, locale),
+    items: (cap.items || []).map(item => localizeField(item, locale))
+  }))
+
+  const workflow = (data.workflow || []).map(step => ({
+    step: step.step,
+    title: localizeField(step.title, locale),
+    description: localizeField(step.description, locale)
+  }))
+
+  const deliverables = (data.deliverables || []).map(item => localizeField(item, locale))
+  const targetCustomers = (data.targetCustomers || []).map(item => localizeField(item, locale))
+  const advantages = (data.advantages || []).map(item => ({
+    title: localizeField(item.title, locale),
+    description: localizeField(item.description, locale)
+  }))
   
   return {
     id: data.id,
@@ -125,14 +150,21 @@ function parseProductData(parsedData, locale = 'zh-CN') {
     useCases,
     reviews,
     faqs,
+    capabilities,
+    workflow,
+    deliverables,
+    targetCustomers,
+    advantages,
     
-    // 原始 markdown 内容（HTML格式）
-    htmlContent,
+    // Markdown 正文目前只有中文，英文模式下隐藏以避免中英文混排
+    htmlContent: locale === 'zh-CN' ? htmlContent : '',
     
     // 价格模型
-    pricingModel: data.isFree 
-      ? (locale === 'en' ? 'Free' : '免费') 
-      : (locale === 'en' ? 'Subscription' : '订阅制')
+    pricingModel: data.isFree
+      ? (locale === 'en' ? 'Free' : '免费')
+      : data.price > 0
+        ? (locale === 'en' ? 'Subscription' : '订阅制')
+        : (locale === 'en' ? 'Custom Pricing' : '定制报价')
   }
 }
 
@@ -148,7 +180,9 @@ export function getAllProducts(locale = 'zh-CN') {
     const parsedData = productModules[path]
     try {
       const product = parseProductData(parsedData, locale)
-      products.push(product)
+      if (product.isFree) {
+        products.push(product)
+      }
     } catch (error) {
       console.error(`Error parsing product file: ${path}`, error)
     }

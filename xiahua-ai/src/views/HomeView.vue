@@ -545,14 +545,14 @@ const featuredProducts = computed(() => [
     category: 'ai-tools'
   },
   {
-    id: 'legal-eye',
-    title: t('home.featuredProducts.legalEye.title'),
-    description: t('home.featuredProducts.legalEye.description'),
+    id: 'fayan',
+    title: t('products.productItems.fayan.title'),
+    description: t('products.productItems.fayan.description'),
     image: 'https://images.pexels.com/photos/265087/pexels-photo-265087.jpeg?auto=compress&cs=tinysrgb&w=600',
     category: 'enterprise'
   },
   {
-    id: 'id-photo',
+    id: 'idPhoto',
     title: t('home.featuredProducts.idPhoto.title'),
     description: t('home.featuredProducts.idPhoto.description'),
     image: 'https://images.pexels.com/photos/3785079/pexels-photo-3785079.jpeg?auto=compress&cs=tinysrgb&w=1080',
@@ -601,31 +601,31 @@ const updateStructuredData = () => {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "url": "https://leepm.com/",
-    "name": t('common.appName'),
+    "name": "leepm",
     "description": t('home.hero.detailedDesc'),
-    "potentialAction": {
-      "@type": "SearchAction",
-      "target": "https://leepm.com/search?q={search_term_string}",
-      "query-input": "required name=search_term_string"
-    }
+    "inLanguage": ["zh-CN", "en"]
   };
   
   // 添加组织结构化数据
   const organizationSchema = {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": "https://leepm.com/#organization",
     "url": "https://leepm.com",
     "name": t('common.appName'),
-    "logo": "https://leepm.com/logo.png",
+    "email": "shawn@leepm.com",
+    "description": t('home.hero.description'),
     "contactPoint": {
       "@type": "ContactPoint",
-      "telephone": "+86-XXX-XXXX-XXXX",
-      "contactType": "customer service",
+      "email": "shawn@leepm.com",
+      "contactType": "sales",
       "availableLanguage": ["Chinese", "English"]
     },
     "sameAs": [
-      "https://weibo.com/xiahuaai",
-      "https://github.com/freeleepm"
+      "https://github.com/freeleepm",
+      "https://gitee.com/leepm",
+      "https://www.cnblogs.com/xiaohuatongxueai/",
+      "https://juejin.cn/user/3389136900195088/posts"
     ]
   };
   
@@ -696,4 +696,4 @@ onMounted(() => {
   mask-composite: exclude;
   pointer-events: none;
 }
-</style> 
+</style>

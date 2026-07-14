@@ -357,10 +357,10 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue';
+import { computed, onBeforeUnmount, onMounted, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 
-const { t } = useI18n();
+const { t, locale } = useI18n();
 
 // 技能数据
 const skills = [
@@ -389,7 +389,7 @@ const skills = [
 ];
 
 // 经历数据
-const experiences = [
+const experiences = computed(() => [
   {
     period: `2021 - ${t('about.experience.present')}`,
     title: 'about.experience.aiProductManager',
@@ -414,7 +414,7 @@ const experiences = [
     company: 'about.experience.softwareCompany',
     description: 'about.experience.softwareDesc'
   }
-];
+]);
 
 // 教育背景数据
 const education = [
@@ -475,21 +475,21 @@ const certificates = [
   }
 ];
 
-// 添加结构化数据
-onMounted(() => {
+const aboutStructuredDataSelector = 'script[data-about-structured-data]'
+
+const updateStructuredData = () => {
+  document.querySelectorAll(aboutStructuredDataSelector).forEach(script => script.remove())
+
   // 关于页面的结构化数据
   const aboutPageSchema = {
     "@context": "https://schema.org",
     "@type": "AboutPage",
-    "name": "关于小华同学AI",
-    "description": "了解小华同学AI的故事、团队和技术理念，以及我们如何通过技术创新推动行业发展。",
+    "name": t('about.title'),
+    "description": t('about.description'),
     "publisher": {
       "@type": "Organization",
-      "name": "小华同学AI",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://xiahua-ai.com/logo.png"
-      }
+      "name": t('common.appName'),
+      "url": "https://leepm.com/"
     }
   };
   
@@ -501,14 +501,14 @@ onMounted(() => {
       {
         "@type": "ListItem",
         "position": 1,
-        "name": "首页",
-        "item": "https://xiahua-ai.com"
+        "name": t('nav.home'),
+        "item": "https://leepm.com/"
       },
       {
         "@type": "ListItem",
         "position": 2,
-        "name": "关于我",
-        "item": "https://xiahua-ai.com/about"
+        "name": t('about.title'),
+        "item": "https://leepm.com/about"
       }
     ]
   };
@@ -520,7 +520,7 @@ onMounted(() => {
     "name": "小华同学",
     "jobTitle": t('about.role'),
     "description": t('about.description'),
-    "url": "https://xiahua-ai.com",
+    "url": "https://leepm.com/about",
     "sameAs": [
       "https://github.com/freeleepm",
       "https://gitee.com/leepm"
@@ -530,22 +530,20 @@ onMounted(() => {
     )
   };
   
-  // 注入结构化数据
-  let aboutScript = document.createElement('script');
-  aboutScript.type = 'application/ld+json';
-  aboutScript.textContent = JSON.stringify(aboutPageSchema);
-  document.head.appendChild(aboutScript);
-  
-  let breadcrumbScript = document.createElement('script');
-  breadcrumbScript.type = 'application/ld+json';
-  breadcrumbScript.textContent = JSON.stringify(breadcrumbSchema);
-  document.head.appendChild(breadcrumbScript);
-  
-  let personScript = document.createElement('script');
-  personScript.type = 'application/ld+json';
-  personScript.textContent = JSON.stringify(personSchema);
-  document.head.appendChild(personScript);
-  
+  ;[aboutPageSchema, breadcrumbSchema, personSchema].forEach(schema => {
+    const script = document.createElement('script')
+    script.type = 'application/ld+json'
+    script.dataset.aboutStructuredData = 'true'
+    script.textContent = JSON.stringify(schema)
+    document.head.appendChild(script)
+  })
+}
+
+watch(locale, updateStructuredData)
+
+onMounted(() => {
+  updateStructuredData()
+
   // 技能条动画
   setTimeout(() => {
     document.querySelectorAll('.skill-bar-animate').forEach(bar => {
@@ -554,6 +552,10 @@ onMounted(() => {
     });
   }, 1000);
 });
+
+onBeforeUnmount(() => {
+  document.querySelectorAll(aboutStructuredDataSelector).forEach(script => script.remove())
+})
 </script>
 
 <style scoped>
@@ -762,4 +764,4 @@ section::after {
     hyphens: auto;
   }
 }
-</style> 
+</style>
