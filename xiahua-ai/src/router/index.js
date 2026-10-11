@@ -41,6 +41,14 @@ const updateMetaInfo = (to) => {
         title = `${t('nav.projects')} - ${t('projects.subtitle')}`
         description = t('projects.description')
         break
+      case 'articles':
+      case 'article-detail':
+        title = `${t('nav.articles')} - leepm`
+        description = i18n.global.locale.value === 'en' ? 'AI discoveries, open-source practice, and product ideas.' : '记录 AI 探索、开源实践与产品思考。'
+        break
+      case 'article-admin':
+        title = 'Article Studio - leepm'
+        break
       case 'about':
         title = `${t('nav.about')} - ${t('about.subtitle')}`
         description = t('about.description')
@@ -78,7 +86,8 @@ const updateMetaInfo = (to) => {
         document.head.appendChild(descriptionMeta)
       }
 
-      const canonicalUrl = `https://leepm.com${to.path === '/' ? '/' : to.path}`
+      const articlePage = to.name === 'articles' ? Math.max(1, Math.min(10000, parseInt(to.query.page) || 1)) : 1
+      const canonicalUrl = `https://leepm.com${to.path === '/' ? '/' : to.path}${articlePage > 1 ? `?page=${articlePage}` : ''}`
       let canonical = document.head.querySelector('link[rel="canonical"]')
       if (!canonical) {
         canonical = document.createElement('link')
@@ -92,11 +101,24 @@ const updateMetaInfo = (to) => {
       setMeta('meta[property="og:url"]', 'property', canonicalUrl)
       setMeta('meta[name="twitter:title"]', 'name', title)
       setMeta('meta[name="twitter:description"]', 'name', metaDescription)
+      const robots = to.name === 'article-admin' || to.name === 'not-found' || to.path.startsWith('/dev/') ? 'noindex, nofollow' : to.name === 'articles' && (to.query.q || to.query.category) ? 'noindex, follow' : 'index, follow'
+      setMeta('meta[name="robots"]', 'name', robots)
+      setMeta('meta[name="googlebot"]', 'name', robots)
+      setMeta('meta[property="og:type"]', 'property', to.name === 'article-detail' ? 'article' : 'website')
+      setMeta('meta[property="og:image"]', 'property', 'https://leepm.com/images/screenshots/homepage.png')
+      setMeta('meta[name="twitter:image"]', 'name', 'https://leepm.com/images/screenshots/homepage.png')
     })
   }
 }
 
 const routes = [
+  ...(import.meta.env.DEV ? [
+    { path: '/dev/article-preview', name: 'article-design-preview', component: () => import('../views/ArticleDetailView.vue') },
+    { path: '/dev/studio-preview', name: 'article-studio-preview', component: () => import('../views/ArticleAdminView.vue') }
+  ] : []),
+  { path: '/articles', name: 'articles', component: () => import('../views/ArticlesView.vue') },
+  { path: '/articles/:slug', name: 'article-detail', component: () => import('../views/ArticleDetailView.vue') },
+  { path: '/admin/articles', name: 'article-admin', component: () => import('../views/ArticleAdminView.vue') },
   {
     path: '/',
     name: 'home',
@@ -201,6 +223,7 @@ router.beforeEach((to, from, next) => {
 
 // 路由变化后更新元数据
 router.afterEach((to) => {
+  document.querySelectorAll('script[data-prerender-schema]').forEach(script => script.remove())
   updateMetaInfo(to)
 })
 

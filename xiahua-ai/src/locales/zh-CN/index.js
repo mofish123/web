@@ -16,6 +16,7 @@ export default {
   },
   // 导航菜单
   nav: {
+    articles: '文章',
     home: '首页',
     products: '产品',
     projects: '开源项目',
@@ -24,6 +25,7 @@ export default {
   },
   // 页脚
   footer: {
+    adminLogin: '管理登录',
     copyright: '版权所有',
     allRightsReserved: '保留所有权利',
     privacyPolicy: '隐私政策',

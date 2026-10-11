@@ -36,6 +36,7 @@
           <ul class="space-y-2">
             <li><router-link to="/" class="text-gray-400 hover:text-primary-500 transition-colors">{{ t('nav.home') }}</router-link></li>
             <li><router-link to="/products" class="text-gray-400 hover:text-primary-500 transition-colors">{{ t('nav.products') }}</router-link></li>
+            <li><router-link to="/articles" class="text-gray-400 hover:text-primary-500 transition-colors">{{ t('nav.articles') }}</router-link></li>
             <li><router-link to="/projects" class="text-gray-400 hover:text-primary-500 transition-colors">{{ t('nav.projects') }}</router-link></li>
             <li><router-link to="/about" class="text-gray-400 hover:text-primary-500 transition-colors">{{ t('nav.about') }}</router-link></li>
           </ul>
@@ -69,6 +70,7 @@
           <router-link to="/sitemap" class="hover:text-primary-500 transition-colors">{{ t('footer.sitemap') }}</router-link>
           <router-link to="/privacy" class="hover:text-primary-500 transition-colors">{{ t('footer.privacyPolicy') }}</router-link>
           <router-link to="/terms" class="hover:text-primary-500 transition-colors">{{ t('footer.termsOfService') }}</router-link>
+          <router-link to="/admin/articles" class="text-gray-300 hover:text-primary-400 transition-colors">{{ t('footer.adminLogin') }}</router-link>
           <a href="https://beian.miit.gov.cn/" target="_blank" class="hover:text-primary-500 transition-colors">{{ t('footer.icp') }}</a>
         </div>
       </div>

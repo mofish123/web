@@ -18,14 +18,14 @@ const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, character 
 
 const replaceMeta = (html, selectorPattern, content) => html.replace(
   selectorPattern,
-  match => match.replace(/content="[^"]*"/, `content="${escapeHtml(content)}"`)
+  match => match.replace(/content="[^"]*"/, () => `content="${escapeHtml(content)}"`)
 )
 
 const renderPage = (baseHtml, { path, title, description, body, schema }) => {
   const canonicalUrl = `${siteUrl}${path}`
   let html = baseHtml
     .replace(/<html lang="[^"]*">/, '<html lang="zh-CN">')
-    .replace(/<title>.*?<\/title>/, `<title>${escapeHtml(title)}</title>`)
+    .replace(/<title>.*?<\/title>/, () => `<title>${escapeHtml(title)}</title>`)
     .replace(/<link rel="canonical" href="[^"]*"\s*\/?>/, `<link rel="canonical" href="${canonicalUrl}" />`)
 
   html = replaceMeta(html, /<meta name="description" content="[^"]*"\s*\/?>/, description)
@@ -34,11 +34,11 @@ const renderPage = (baseHtml, { path, title, description, body, schema }) => {
   html = replaceMeta(html, /<meta property="og:url" content="[^"]*"\s*\/?>/, canonicalUrl)
   html = replaceMeta(html, /<meta name="twitter:title" content="[^"]*"\s*\/?>/, title)
   html = replaceMeta(html, /<meta name="twitter:description" content="[^"]*"\s*\/?>/, description)
-  html = html.replace(/<div id="app">[\s\S]*?<\/div>/, `<div id="app">${body}</div>`)
+  html = html.replace(/<div id="app">[\s\S]*?<\/div>/, () => `<div id="app">${body}</div>`)
 
   if (schema) {
     const json = JSON.stringify(schema).replace(/</g, '\\u003c')
-    html = html.replace('</head>', `    <script type="application/ld+json">${json}</script>\n  </head>`)
+    html = html.replace('</head>', () => `    <script data-prerender-schema type="application/ld+json">${json}</script>\n  </head>`)
   }
 
   return html
@@ -187,3 +187,6 @@ for (const page of staticPages) {
 }
 
 console.log(`Prerendered ${products.length + staticPages.length + 1} site routes in ${distDir}`)
+const noindexBase = baseHtml.replace(/(<meta name="(?:robots|googlebot)" content=")[^"]*/g, '$1noindex, nofollow')
+await writeRoute(noindexBase, { path: '/admin/articles', title: '文章工作台 - leepm', description: '管理员登录', body: '<main><h1>文章工作台</h1><p>请登录编辑账号。</p></main>' })
+await writeFile(join(distDir, '404.html'), renderPage(noindexBase, { path: '/404', title: '页面不存在 - leepm', description: '页面不存在。', body: '<main><h1>页面不存在</h1><a href="/articles">浏览文章</a></main>' }))

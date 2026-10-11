@@ -1,9 +1,28 @@
-import { defineConfig } from 'vite'
+import { defineConfig, loadEnv } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import path from 'path'
 import fs from 'fs'
 import matter from 'gray-matter'
 import { marked } from 'marked'
+import { articleResponse } from './server/article-response.mjs'
+
+function articleServerPlugin() {
+  return {
+    name: 'article-server-rendering',
+    configureServer(server) {
+      server.middlewares.use(async (req, res, next) => {
+        const url = new URL(req.url, 'http://localhost')
+        if (!(/^\/articles(?:\/[^/]+)?\/?$/.test(url.pathname) || url.pathname === '/sitemap.xml')) return next()
+        try {
+          const { renderArticlePage } = await server.ssrLoadModule('/src/entry-articles-server.js')
+          const template = await server.transformIndexHtml(url.pathname, fs.readFileSync(path.resolve('index.html'), 'utf8'))
+          const result = await articleResponse({ url: url.href, method: req.method, template, sitemap: fs.readFileSync(path.resolve('public/sitemap.xml'), 'utf8'), render: renderArticlePage, env: { ...loadEnv('development', process.cwd(), ''), ...process.env } })
+          res.writeHead(result.statusCode, result.headers); res.end(result.body)
+        } catch (error) { server.ssrFixStacktrace(error); next(error) }
+      })
+    }
+  }
+}
 
 /**
  * Vite 插件：将 Markdown 文件转换为 JSON
@@ -50,6 +69,7 @@ function markdownPlugin() {
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [
+    articleServerPlugin(),
     markdownPlugin(),
     vue()
   ],

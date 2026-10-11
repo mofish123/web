@@ -654,6 +654,42 @@ npm run preview
 
 > 💡 **提示**：查看完整的提交历史，请访问 [GitHub Commits](https://github.com/freeleepm/xiahua-ai/commits/main)
 
+## 文章系统（Supabase）
+
+入口：`/articles` 为公开文章列表，`/admin/articles` 为编辑后台。正文使用 Tiptap JSON 存储，支持富文本、图片、封面、分类、标签、草稿、发布和下架。列表按中文关键词搜索标题、摘要和正文，分页展示；界面支持中英文切换，文章内容保留作者原文。
+
+### 首次配置
+
+1. 在 Supabase **SQL Editor → New query** 中完整执行 `xiahua-ai/supabase/migrations/202610110001_articles.sql`。这是一次性迁移，创建 `articles`、`article_editors`、搜索函数和 `article-images` 存储桶。不要在同一个数据库重复执行。
+2. 在 **Authentication → Users → Add user → Create new user** 创建自己的编辑账号，填写邮箱、密码并确认邮箱。密码由账号本人保管，无需提供给开发者。建议关闭公开注册。
+3. 复制该用户的 UUID，在 SQL Editor 执行以下语句授予文章编辑权限（仅允许可信编辑账号）：
+
+   ```sql
+   insert into public.article_editors(user_id)
+   values ('替换为 Authentication Users 中的用户 UUID')
+   on conflict do nothing;
+   ```
+
+4. 将 `xiahua-ai/.env.example` 的两项 `VITE_SUPABASE_*` 复制到 `.env.local`，填写项目 URL 与 publishable key（也兼容 `VITE_SUPABASE_ANON_KEY`）。**不要使用 service_role 或 secret key。** 修改环境变量后重启开发服务。
+5. 执行 `npm install`、`npm run dev`，打开 `/admin/articles` 登录。
+
+### Netlify 发布配置
+
+- 在 Netlify 环境变量中配置 `VITE_SUPABASE_URL` 和 `VITE_SUPABASE_PUBLISHABLE_KEY`，对 **Builds 和 Functions** 生效。不要使用 service_role 或 secret key。
+- 无需 Build hook。旧的 `NETLIFY_ARTICLES_BUILD_HOOK` 可以删除，后台不再显示“同步发布到网站”。
+- `/articles`、`/articles/:slug`、`/sitemap.xml` 由 Netlify Function 在每次请求时读取已发布文章，返回完整 Vue 服务端 HTML、Article JSON-LD、分享信息和动态 sitemap；其它页面仍然是静态页面。
+- `npm run build` 构建浏览器代码、`dist-ssr` 渲染模块和 HTML 模板，再预渲染其它静态页面。文章数据不再参与构建。部署这次代码一次后，文章新增、更新、下架不需要构建或重新部署。
+- 文章响应和动态 sitemap 均设置 `Cache-Control: no-store` 与 `Netlify-CDN-Cache-Control: no-store`，确保后续请求读取当前状态。已打开的页面需要刷新；搜索引擎或第三方缓存不受本站控制。每次直达访问会使用函数与数据库请求额度；未来流量增大时可另加带失效机制的缓存。
+- `npm run dev` 已包含同一动态渲染逻辑，不需要 Netlify CLI；本地发布无需构建钩子。普通 `vite preview` 仅预览静态文件，不能用于验证服务端文章路由。
+- 公开响应使用无登录态的公钥客户端，明确筛选 `status=published`。草稿与不存在的文章返回 HTTP 404；数据库异常返回 503，不伪装成空列表或 404。后台保持 noindex；搜索筛选结果保持 noindex。
+- 已发布过的文章 slug 固定。保存草稿只需标题，发布还需正文；作者、网址和摘要自动补齐。后台分管理列表（搜索、状态筛选、分页）与两栏编辑视图。
+- `article-images` 为公开图片桶，草稿插图上传后也可通过链接访问；不适合存放保密素材。
+- `/dev/studio-preview` 与 `/dev/article-preview` 仅在本地开发模式提供，用于布局演示；演示修改不写入数据库。
+
+### 验证
+
+在 `xiahua-ai` 下运行 `npm run test:articles`，覆盖字段默认值、认证错误、内容安全、服务端完整正文、实时更新/下架、动态 sitemap、404/503、无数据库构建等。运行 `npm run build` 生成生产构建。上线后仍需验证 Netlify 环境变量与函数路由；编辑账号的真实保存由账号本人操作。
+
 ## 给个鼓励
 
 如果觉得还不错，请 Watching，Starred，Fork 吧 ☺

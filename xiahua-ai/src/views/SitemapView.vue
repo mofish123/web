@@ -69,6 +69,7 @@ const { locale, t } = useI18n()
 const mainPages = [
   { path: '/', label: 'nav.home' },
   { path: '/products', label: 'nav.products' },
+  { path: '/articles', label: 'nav.articles' },
   { path: '/projects', label: 'nav.projects' },
   { path: '/about', label: 'nav.about' }
 ]

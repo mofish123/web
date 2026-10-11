@@ -16,6 +16,7 @@ export default {
   },
   // Navigation
   nav: {
+    articles: 'Articles',
     home: 'Home',
     products: 'Products',
     projects: 'Open Source',
@@ -24,6 +25,7 @@ export default {
   },
   // Footer
   footer: {
+    adminLogin: 'Admin sign in',
     copyright: 'Copyright',
     allRightsReserved: 'All Rights Reserved',
     privacyPolicy: 'Privacy Policy',

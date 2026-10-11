@@ -16,7 +16,7 @@ watch(locale, (newLocale) => {
   <div class="app">
     <TheHeader />
     <main>
-      <RouterView />
+      <RouterView :key="$route.name" />
     </main>
     <TheFooter />
   </div>

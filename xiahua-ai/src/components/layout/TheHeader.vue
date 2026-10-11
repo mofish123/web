@@ -11,7 +11,7 @@
         <nav class="hidden md:flex items-center space-x-8">
           <router-link v-for="item in navItems" :key="item.path" :to="item.path" 
             class="nav-link" 
-            :class="{ 'nav-link-active': $route.path === item.path }">
+            :class="{ 'nav-link-active': $route.path === item.path || (item.path === '/articles' && $route.path.startsWith('/articles/')) }">
             {{ t(item.i18nKey) }}
           </router-link>
           <LanguageSwitcher class="ml-4" />
@@ -44,7 +44,7 @@
         <nav class="flex flex-col space-y-4">
           <router-link v-for="item in navItems" :key="item.path" :to="item.path" 
             class="nav-link block py-2" 
-            :class="{ 'nav-link-active': $route.path === item.path }"
+            :class="{ 'nav-link-active': $route.path === item.path || (item.path === '/articles' && $route.path.startsWith('/articles/')) }"
             @click="isMobileMenuOpen = false">
             {{ t(item.i18nKey) }}
           </router-link>
@@ -65,6 +65,7 @@ const isMobileMenuOpen = ref(false)
 const navItems = [
   { i18nKey: 'nav.home', path: '/' },
   { i18nKey: 'nav.products', path: '/products' },
+  { i18nKey: 'nav.articles', path: '/articles' },
   { i18nKey: 'nav.projects', path: '/projects' },
   { i18nKey: 'nav.about', path: '/about' }
 ]
