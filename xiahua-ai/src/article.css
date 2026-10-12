@@ -21,7 +21,7 @@
 .article-body hr { margin: 2em 0; }
 
 /* Article surfaces share the site's blue palette, card radii and content grid. */
-.catalog-header { background: linear-gradient(120deg,#eff5ff,#f7f9ff); border-bottom: 1px solid #e0e8f5; padding: 35px 0; }
+.catalog-header:not(.article-hero) { background: linear-gradient(120deg,#eff5ff,#f7f9ff); border-bottom: 1px solid #e0e8f5; padding: 35px 0; }
 .catalog-header > div { display: flex; justify-content: space-between; align-items: center; gap: 28px; }
 .catalog-header h1 { font-size: 34px; margin: 10px 0; letter-spacing: -.025em; }
 .catalog-header p { color: #60718c; font-size: 14px; line-height: 1.8; }
@@ -188,7 +188,7 @@
 .journal-bottom-note a { display: inline-flex; align-items: center; gap: 6px; color: #4d6f9f; white-space: nowrap; }
 
 /* Reading view: a restrained header, a readable paper column, and a quiet contents rail. */
-.reading-header { background: linear-gradient(130deg,#eef5ff,#f8faff 65%,#f2f0ff); border-bottom: 1px solid #e4eaf4; padding: 30px 0 45px; }
+.reading-header:not(.article-hero) { background: linear-gradient(130deg,#eef5ff,#f8faff 65%,#f2f0ff); border-bottom: 1px solid #e4eaf4; padding: 30px 0 45px; }
 .reading-heading { max-width: 900px; padding-right: 45px; }
 .reading-heading h1 { font-size: clamp(30px,3.7vw,48px); letter-spacing: -.025em; line-height: 1.45; margin: 20px 0; color: #152442; }
 .reading-summary { color: #697b94; font-size: 16px; line-height: 1.95; max-width: 760px; }
@@ -411,3 +411,36 @@
   .studio-settings .studio-cover-upload { max-height: 180px; }
 }
 @media (prefers-reduced-motion:reduce) { .article-module *, .article-module *::before { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+/* Public article heroes share the product palette; compact editor previews stay light. */
+.article-hero.pd-hero { border-bottom: 0; color: white; }
+.article-hero::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .18; background-image: radial-gradient(white 1px, transparent 1px); background-size: 24px 24px; }
+.article-hero::after { content: ""; position: absolute; width: 320px; height: 320px; right: -100px; top: -140px; border-radius: 50%; background: #c084fc; opacity: .18; filter: blur(70px); pointer-events: none; }
+.article-hero > .container-custom { position: relative; z-index: 1; }
+.catalog-header.article-hero { padding: 80px 0; }
+.catalog-header.article-hero h1 { color: white; font-size: clamp(36px, 4vw, 48px); line-height: 1.2; margin: 20px 0 24px; overflow-wrap: anywhere; }
+.catalog-header.article-hero p { color: #eff6ff; font-size: 20px; line-height: 1.65; max-width: 680px; }
+.article-hero .article-kicker { color: #dbeafe; margin-bottom: 0; font-size: 12px; }
+.article-hero .article-text-link { color: white; flex-shrink: 0; }
+.article-hero .article-text-link:hover, .article-hero .article-breadcrumb a:hover { color: white; text-decoration: underline; }
+.reading-header.article-hero { padding: 48px 0 80px; }
+.article-hero .article-breadcrumb { color: #dbeafe; flex-wrap: wrap; }
+.article-hero .article-breadcrumb a { color: #eff6ff; }
+.article-hero .article-eyebrow { background: #ffffff20; border: 1px solid #ffffff40; color: white; border-radius: 999px; }
+.article-hero .reading-heading h1 { color: white; line-height: 1.25; overflow-wrap: anywhere; }
+.article-hero .reading-summary { color: #eff6ff; font-size: 20px; line-height: 1.7; }
+.article-hero .reading-meta { color: white; flex-wrap: wrap; }
+.article-hero .author-initial { background: #ffffff25; color: white; flex-shrink: 0; }
+.article-hero .reading-meta div > span, .article-hero .reading-time { color: #dbeafe; }
+.article-hero .reading-time { border-color: #ffffff40; }
+@media (min-width: 768px) {
+  .catalog-header.article-hero { padding: 96px 0; }
+  .reading-header.article-hero { padding: 48px 0 96px; }
+}
+@media (max-width: 767px) {
+  .catalog-header.article-hero { padding: 48px 0; }
+  .catalog-header.article-hero h1 { font-size: 34px; }
+  .catalog-header.article-hero p, .article-hero .reading-summary { font-size: 16px; }
+  .reading-header.article-hero { padding: 28px 0 48px; }
+  .article-hero .reading-heading h1 { font-size: 32px; }
+}

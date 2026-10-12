@@ -1,6 +1,6 @@
 <template>
   <div class="article-reading" :class="{ 'reading-compact': compact }">
-    <header class="reading-header">
+    <header class="reading-header" :class="{ 'pd-hero article-hero': !compact }">
       <div class="container-custom">
         <nav v-if="!compact" class="article-breadcrumb" :aria-label="l('面包屑导航', 'Breadcrumb')"><router-link to="/">{{ l('首页', 'Home') }}</router-link><ChevronRight :size="14"/><router-link to="/articles">{{ l('文章', 'Articles') }}</router-link><ChevronRight :size="14"/><span>{{ article.category || l('阅读', 'Read') }}</span></nav>
         <div class="reading-heading">
