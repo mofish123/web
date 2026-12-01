@@ -30,7 +30,7 @@ const isPreviewExample = item => import.meta.env.DEV && item.id.startsWith('exam
           <ContentCard :title="item.title" :description="item.shortDescription" :image="item.image" :image-alt="item.imageAlt" :to="`/innovation/${item.id}`" />
         </article>
       </div>
-      <EmptyState v-else title="技术内容持续更新" description="研究方向与技术成果资料正在整理，将陆续公布。" />
+      <EmptyState v-else title="技术内容整理中" description="研究方向与技术成果资料正在整理，将陆续公布。" />
     </section>
     <section v-if="technologies.length" class="topic-section innovation-block">
       <SectionTitle title="核心技术" subtitle="CORE TECHNOLOGIES" />

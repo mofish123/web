@@ -1,6 +1,6 @@
 # 图片来源与许可（V1.2）
 
-全部照片来自 Unsplash 免费图库，按 [Unsplash License](https://unsplash.com/license) 使用：可免费商用和修改，署名非强制，页面仍保留摄影者和来源链接。原图页面均标注“Free to use under the Unsplash License”，没有使用 Unsplash+ 付费图。下载日期 2026-12-01。
+全部照片来自 Unsplash 免费图库，按 [Unsplash License](https://unsplash.com/license) 使用：可免费商用和修改，署名非强制，首页、栏目页和有内容的详情页仍保留摄影者和来源链接（404 和无效编号页不署名）。原图页面均标注“Free to use under the Unsplash License”，没有使用 Unsplash+ 付费图。下载日期 2026-12-01。
 
 照片只用作示意，不代表公司的船舶、设施、项目或团队。网页图片存放在 `public/media/`，不热链图床；原始大图不进仓库，可从下表的原图页面重新下载。
 

@@ -29,7 +29,7 @@ const isPreviewExample = member => import.meta.env.DEV && member.id.startsWith('
     <Breadcrumb :items="[{ label: '首页', to: '/' }, { label: '关于我们' } ]" />
     <nav class="about-jump" aria-label="本页内容导航">
       <span>本页导航</span>
-      <a href="#company-overview">企业概览</a>
+      <a href="#company-overview">{{ about ? '企业概览' : '行业概览' }}</a>
       <a v-if="isAboutPreview" href="#engineering">工程理念</a>
       <a href="#focus-areas">聚焦领域</a>
       <a v-if="isAboutPreview" href="#qualifications">资质信息</a>

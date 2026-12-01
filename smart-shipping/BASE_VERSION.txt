@@ -1,6 +1,6 @@
 CompanyWebsite Base V1.2
 Release date: 2026-12-01
-Previous release: V1.1 (commit d037676). B and C start from V1.2; modules built on V1.1 must be rebased onto V1.2 before handoff.
+Previous release: V1.1 (commit d037676). After V1.2 is merged, B and C start from V1.2; modules built on V1.1 must be rebased onto V1.2 before handoff.
 V1.2 scope: corrections against the interface document, the usage guide and the repository template. See delivery/AUDIT_V1.2.md.
 Frozen INTERFACE.md contract: unchanged (routes, common component props, CSS variable names, data service names, summary exports).
 Photos and license records: delivery/PHOTO_SOURCES.md, delivery/ASSETS.csv
