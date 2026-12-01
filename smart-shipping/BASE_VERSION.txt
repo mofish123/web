@@ -1,0 +1,14 @@
+CompanyWebsite Base V1.1
+V1.1 development preview: six section pages and three clickable detail examples
+Release base: f8ef7c254e18cd5a44d05d3bd067234aca610d98
+Frozen INTERFACE.md contract: unchanged
+Local industrial photos and license records: delivery/PHOTO_SOURCES.md
+Implementation: independent Vue 3/Vite implementation; no template source copied.
+Reference repository: https://github.com/freeleepm/xiahua-ai
+Reference HEAD observed 2026-12-01: ca39ce4401a59c75a264866ea511e5593f0976b5
+Reference LICENSE checks: root LICENSE=404; xiahua-ai/LICENSE=404; no upstream files used.
+Project base commit: 5e4b70d0974cabca933f3a757086e5bc25dbb289 (initial implementation; later delivery-record edits are committed separately).
+Node.js: v24.14.0 (measured locally)
+npm: 11.9.0 (measured locally)
+Primary package-lock.json: generated with npm 11.9.0; direct dependencies pinned in package.json.
+Contract: INTERFACE.md, source received 2026-12-01.

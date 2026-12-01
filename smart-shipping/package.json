@@ -1,0 +1,31 @@
+{
+  "name": "company-website-base",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.14.0",
+    "npm": "11.9.0"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "node scripts/check-contracts.mjs && node scripts/check-markdown.mjs && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "check:contracts": "node scripts/check-contracts.mjs",
+    "check:modules": "node scripts/check-modules.mjs",
+    "check:markdown": "node scripts/check-markdown.mjs"
+  },
+  "dependencies": {
+    "vue": "3.5.46",
+    "vue-router": "4.5.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "5.2.4",
+    "autoprefixer": "10.4.21",
+    "js-yaml": "4.3.2",
+    "markdown-it": "14.3.3",
+    "sanitize-html": "2.18.2",
+    "tailwindcss": "3.4.17",
+    "vite": "6.4.6"
+  }
+}

@@ -1,3 +1,9 @@
+# 智能船舶网站
+
+[智能船舶官网初版及运行说明](smart-shipping/README.md)位于 `smart-shipping/` 目录。克隆本仓库后，在该目录运行 `npm ci` 和 `npm run dev` 即可预览。
+
+---
+
 # 小华同学AI官网
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)[![GitHub stars](https://img.shields.io/github/stars/freeleepm/xiahua-ai.svg?style=social)](https://github.com/freeleepm/xiahua-ai)[![GitHub stars](https://img.shields.io/github/stars/freeleepm/xiahua-ai.svg?style=social)](https://github.com/freeleepm/xiahua-ai)[![star](https://gitee.com/leepm/xiaohua-ai/badge/star.svg?theme=dark)](https://gitee.com/leepm/xiaohua-ai)[![fork](https://gitee.com/leepm/xiaohua-ai/badge/fork.svg?theme=dark)](https://gitee.com/leepm/xiaohua-ai)
