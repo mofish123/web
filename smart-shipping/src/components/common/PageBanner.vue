@@ -17,5 +17,5 @@ defineProps({title:{type:String,required:true},subtitle:{type:String,default:''}
 .banner__image{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:center 52%}
 .banner__content{position:relative;padding-block:32px}
 .banner .eyebrow{color:#d2e7f8}.banner h1{font-size:clamp(2.25rem,3.2vw,2.5rem);margin:.2em 0}.banner-description{max-width:720px}
-@media(max-width:767px){.banner{min-height:195px}.banner__content{padding-block:24px}.banner h1{font-size:1.875rem}.banner--photo::after{background:linear-gradient(100deg,#12395de8 0%,#12395dbb 56%,#12395d70 100%)}}
+@media(max-width:767px){.banner{min-height:195px}.banner__content{padding-block:24px}.banner h1{font-size:1.875rem}.banner--photo::after{background:linear-gradient(100deg,#12395de8 0%,#12395dd1 62%,#12395d85 100%)}}
 </style>
