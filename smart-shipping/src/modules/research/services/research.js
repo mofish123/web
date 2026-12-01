@@ -18,7 +18,7 @@ export const getTeamMembers=()=>{
   return import.meta.env.DEV ? [...published, ...exampleTeamMembers] : published
 }
 export const getAbout=()=>{
-  if(import.meta.env.DEV)return exampleAbout
-  return aboutDocument.frontmatter?.published===true?{...aboutDocument.frontmatter,htmlContent:aboutDocument.html}:null
+  if(aboutDocument.frontmatter?.published===true)return {...aboutDocument.frontmatter,htmlContent:aboutDocument.html}
+  return import.meta.env.DEV?exampleAbout:null
 }
 
